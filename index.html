@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penrose via Dimensional Projection</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & 6-Stage Stepper -->
+    <header class="top-header">
+      <div class="brand">
+        <h1>Penrose via Dimensional Projection</h1>
+        <p class="tagline">Penrose isn't disorder. It's a cube viewed from somewhere you can't look.</p>
+      </div>
+      <nav id="stage-stepper" class="stepper" aria-label="Dimensional stages"></nav>
+    </header>
+
+    <!-- Narrative Context Bar -->
+    <section class="narrative-bar">
+      <div class="narrative-copy">
+        <div class="narrative-head">
+          <span id="stage-badge" class="dim-badge">2D ← 3D</span>
+          <h2 id="stage-title">Start Completely Familiar: ℤ³</h2>
+        </div>
+        <p id="stage-narrative"></p>
+      </div>
+      <div class="narrative-nav">
+        <button id="btn-prev-stage" class="btn" type="button">← Prev</button>
+        <button id="btn-next-stage" class="btn btn-primary" type="button">Next →</button>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <section class="viewports">
+        <!-- Stage 0: 1D <- 2D Warmup -->
+        <div id="view-ladder1d" class="view-ladder hidden">
+          <div class="panel-card" style="flex:1">
+            <span class="panel-label">2D Square Lattice ℤ² → 1D Cut-and-Project Sequence</span>
+            <canvas id="canvas-ladder1d"></canvas>
+          </div>
+        </div>
+
+        <!-- Stages 1-5: Split 3D Shadow + 2D Slice + Perpendicular / Spectrum Inset -->
+        <div id="view-split" class="view-split">
+          <div class="panel-card panel-3d">
+            <span id="label-3d" class="panel-label">3D Lattice ℤ³ + Cutting Slab</span>
+            <span class="panel-hint">Drag to orbit · Scroll to zoom</span>
+            <canvas id="canvas-3d"></canvas>
+          </div>
+
+          <div class="panel-card panel-2d">
+            <span id="label-2d" class="panel-label">2D Projected Slice</span>
+            <span class="panel-hint">Hover / click vertices</span>
+            <canvas id="canvas-2d"></canvas>
+          </div>
+
+          <div class="panel-card panel-inset">
+            <span id="label-inset" class="panel-label">Perpendicular Space E⊥</span>
+            <canvas id="canvas-inset"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contextual Control Dock -->
+      <aside class="control-dock">
+        <!-- Stage 0 Controls -->
+        <div id="ctrl-ladder1d" class="ctrl-group hidden">
+          <h3>1D ← 2D Strip Controls</h3>
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>Line slope m</span>
+              <span id="val-slope1d" class="slider-val">0.6180</span>
+            </div>
+            <input id="slider-slope1d" type="range" min="0" max="1.2" step="0.001" value="0.618" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>Strip half-width</span>
+              <span id="val-strip1d" class="slider-val">0.69</span>
+            </div>
+            <input id="slider-strip1d" type="range" min="0.2" max="1.1" step="0.01" value="0.69" />
+          </div>
+          <div class="btn-row">
+            <button id="btn-slope-golden" class="btn btn-amber" type="button">Golden 1/φ</button>
+            <button id="btn-slope-rational" class="btn" type="button">Rational 1/2</button>
+          </div>
+        </div>
+
+        <!-- Extra-Dimensional Rotations (Stage 2+) -->
+        <div id="ctrl-extra-dims" class="ctrl-group hidden">
+          <h3>Extra-Dimensional Inclination</h3>
+          <div class="slider-row extra-slider">
+            <div class="slider-head">
+              <span>Rotate into Dim 4 (θ₄)</span>
+              <span id="val-theta4" class="slider-val">0.00</span>
+            </div>
+            <input id="slider-theta4" type="range" min="0" max="1" step="0.005" value="0" />
+          </div>
+          <div class="slider-row extra-slider">
+            <div class="slider-head">
+              <span>Rotate into Dim 5 (θ₅)</span>
+              <span id="val-theta5" class="slider-val">0.00</span>
+            </div>
+            <input id="slider-theta5" type="range" min="0" max="1" step="0.005" value="0" />
+          </div>
+          <div class="btn-row">
+            <button id="btn-glide-penrose" class="btn btn-amber" type="button">Glide to Penrose</button>
+            <button id="btn-reset-cube" class="btn" type="button">Back to Cube</button>
+          </div>
+        </div>
+
+        <!-- Ordinary 3D Rotations -->
+        <div id="ctrl-rot3d" class="ctrl-group">
+          <h3>Ordinary 3D Tilt</h3>
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>Tilt X</span>
+              <span id="val-rotx" class="slider-val">0°</span>
+            </div>
+            <input id="slider-rotx" type="range" min="-1.57" max="1.57" step="0.02" value="0" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>Tilt Y</span>
+              <span id="val-roty" class="slider-val">0°</span>
+            </div>
+            <input id="slider-roty" type="range" min="-1.57" max="1.57" step="0.02" value="0" />
+          </div>
+        </div>
+
+        <!-- Cutting Slab -->
+        <div id="ctrl-slab" class="ctrl-group">
+          <h3>Cutting Slab (Selection)</h3>
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>Slab thickness τ</span>
+              <span id="val-slab" class="slider-val">0.55</span>
+            </div>
+            <input id="slider-slab" type="range" min="0.15" max="1.6" step="0.02" value="0.55" />
+          </div>
+        </div>
+
+        <!-- Perpendicular Acceptance Window -->
+        <div id="ctrl-window" class="ctrl-group hidden">
+          <h3>Perpendicular Window E⊥</h3>
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>Window radius w</span>
+              <span id="val-window" class="slider-val">1.05</span>
+            </div>
+            <input id="slider-window" type="range" min="0.45" max="1.6" step="0.02" value="1.05" />
+          </div>
+        </div>
+
+        <!-- Stage 4 Algebraic Q(sqrt(5)) Inspector -->
+        <div id="algebra-inspector" class="ctrl-group hidden">
+          <h3>ℚ(√5) Algebraic Mirror</h3>
+          <div class="alg-grid">
+            <span class="alg-key">ℤ⁵ index n</span>
+            <span id="alg-z5" class="alg-val">—</span>
+            <span class="alg-key">Physical x∥</span>
+            <span id="alg-phys" class="alg-val mono-teal">a + b√5</span>
+            <span class="alg-key">Conjugate x⊥</span>
+            <span id="alg-conj" class="alg-val mono-amber">a − b√5</span>
+            <span class="alg-key">Field norm</span>
+            <span id="alg-norm" class="alg-val">a² − 5b²</span>
+          </div>
+          <table class="alg-table">
+            <thead>
+              <tr><th>n ∈ ℤ⁵</th><th>a + b√5</th><th>a − b√5</th></tr>
+            </thead>
+            <tbody id="alg-table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Stage 5 Recovery Sandbox Controls -->
+        <div id="ctrl-recovery" class="ctrl-group hidden">
+          <h3>Observation Degradation</h3>
+          <select id="select-degrade">
+            <option value="exact">1. Exact 2D Projection</option>
+            <option value="windowed">2. Tight Windowed Cut</option>
+            <option value="quantized">3. Quantized Grid</option>
+            <option value="noisy">4. Noisy + Partial Dropout</option>
+          </select>
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>Quantization step Δ</span>
+              <span id="val-quant" class="slider-val">0.22</span>
+            </div>
+            <input id="slider-quant" type="range" min="0.05" max="0.55" step="0.01" value="0.22" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>Noise jitter σ</span>
+              <span id="val-noise" class="slider-val">0.14</span>
+            </div>
+            <input id="slider-noise" type="range" min="0.0" max="0.45" step="0.01" value="0.14" />
+          </div>
+          <div id="secret-readout" class="secret-pill">Hidden: (θ₄, θ₅) = (?, ?)</div>
+          <div class="btn-row">
+            <button id="btn-random-secret" class="btn btn-amber" type="button">New Secret Angle</button>
+            <button id="btn-reveal-veil" class="btn btn-primary" type="button">Reveal Hidden Lattice</button>
+          </div>
+        </div>
+
+        <!-- Visual Layers -->
+        <div id="ctrl-display" class="ctrl-group">
+          <h3>Visual Layers</h3>
+          <label class="check-row"><input id="chk-slab" type="checkbox" checked /> Glowing cutting slab</label>
+          <label class="check-row"><input id="chk-rhombi" type="checkbox" checked /> Show 2D tiles / rhombi</label>
+          <label class="check-row"><input id="chk-ghost" type="checkbox" checked /> Basis & ghost axes (e₁…e₅)</label>
+          <label class="check-row"><input id="chk-landmarks" type="checkbox" checked /> Persistent colored landmarks</label>
+          <label class="check-row"><input id="chk-exact-penrose" type="checkbox" /> Exact P3 Penrose dual tiles</label>
+        </div>
+
+        <div class="dock-footer">
+          <label class="check-row">
+            <input id="chk-free-explore" type="checkbox" />
+            Unlock all controls (Free Explore)
+          </label>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
