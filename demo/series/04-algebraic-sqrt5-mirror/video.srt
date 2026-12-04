@@ -1,0 +1,20 @@
+1
+00:00:03,954 --> 00:00:13,554
+Stage four reveals the algebraic mirror behind the geometry: every Penrose vertex lives in the number field Q adjoin square root of five.
+
+2
+00:00:14,242 --> 00:00:24,882
+Each vertex has an integer Z five index, a physical coordinate a plus b root five, and a Galois conjugate a minus b root five in perpendicular space.
+
+3
+00:00:25,358 --> 00:00:34,558
+Click rows in the algebraic table to highlight vertices simultaneously in the 3D shadow, the 2D Penrose plane, and the Galois conjugate plot.
+
+4
+00:00:35,308 --> 00:00:45,468
+You can also click directly on vertices in the 2D Penrose plane. Notice how nearby physical points jump across the conjugate plot, while the field norm stays exact.
+
+5
+00:00:46,163 --> 00:00:53,683
+Higher-dimensional geometry and irrational algebraic conjugation are two views of the exact same mathematical structure.
+

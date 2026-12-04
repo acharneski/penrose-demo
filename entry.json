@@ -1,0 +1,20 @@
+{
+  "id": "penrose-demo",
+  "title": "Penrose via Dimensional Projection",
+  "description": "Watch an ordinary 3D cubic lattice reveal itself as the shadow of a 5D hypercubic grid. By turning two extra-dimensional inclinations (θ₄, θ₅) through SO(5), the familiar cube deforms into a 3D quasiperiodic shadow whose 2D cut-and-project slice becomes an exact P3 Penrose tiling — complete with a 1D Fibonacci warmup, a live ℚ(√5) Galois-conjugate mirror, and an inverse-problem diffraction sandbox.",
+  "tags": [
+    "penrose-tiling",
+    "quasicrystals",
+    "cut-and-project",
+    "higher-dimensions",
+    "galois-conjugation",
+    "diffraction"
+  ],
+  "category": "lab",
+  "href": "index.html",
+  "readme": "README.md",
+  "demo": "demo/series/index.html",
+  "section": "featured",
+  "icon": "PD",
+  "launchLabel": "Open the Penrose via Dimensional Projection lab"
+}

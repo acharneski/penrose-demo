@@ -1,0 +1,28 @@
+1
+00:00:02,582 --> 00:00:11,542
+That ordinary cube was really a shadow of a five-dimensional lattice Z five, viewed where axes e four and e five had zero length.
+
+2
+00:00:12,000 --> 00:00:22,640
+Stepping into Stage two unlocks two hidden rotational freedoms, theta four and theta five. Ghost axes appear as extra dimensions rotate into view.
+
+3
+00:00:23,325 --> 00:00:33,325
+Sweep theta four and theta five manually: the lattice shears in ways impossible for any rigid 3D body, while colored landmarks stay continuously tracked.
+
+4
+00:00:34,027 --> 00:00:41,467
+Now click Glide to Penrose. The five basis vectors rotate smoothly into a symmetric five-pointed star.
+
+5
+00:00:42,172 --> 00:00:52,892
+In Stage three, flattening the selected two-faces of Z five produces an exact P3 Penrose tiling of thick seventy-two degree and thin thirty-six degree rhombi.
+
+6
+00:00:53,598 --> 00:01:03,358
+Adjusting the perpendicular acceptance window radius expands or contracts the decagonal region in internal space, adding or pruning tiles across the plane.
+
+7
+00:01:04,060 --> 00:01:11,980
+Nothing random happened. Penrose tiling is simply hypercubic adjacency viewed from an irrational five-dimensional angle.
+
