@@ -14,6 +14,7 @@
   "href": "index.html",
   "readme": "README.md",
   "demo": "demo/series/index.html",
+  "video": "demo/demo.mp4",
   "section": "featured",
   "icon": "PD",
   "launchLabel": "Open the Penrose via Dimensional Projection lab"
