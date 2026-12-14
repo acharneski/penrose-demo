@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#070b12"},{"id":"bgSurface","type":"color","label":"Surface","default":"#0f1624"},{"id":"brandColor","type":"color","label":"Brand","default":"#5eead4"},{"id":"accentColor","type":"color","label":"Accent","default":"#fbbf24"},{"id":"textColor","type":"color","label":"Text","default":"#e2e8f0"},{"id":"textMuted","type":"color","label":"Muted","default":"#94a3b8"}]'>
+<head>
+  <meta charset="utf-8" />
+  <title>Penrose via Dimensional Projection — Main Demo Video</title>
+  <script src="assets/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bgCanvas, #070b12); overflow: hidden; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .backdrop { position: absolute; inset: 0; background: var(--bgCanvas, #070b12); z-index: 0; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="64.9" data-width="1920" data-height="1080">
+    <div class="backdrop"></div>
+    <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-variable-values="{&quot;durationSec&quot;:3.2,&quot;eyebrow&quot;:&quot;Cognotik Math&quot;,&quot;title&quot;:&quot;Penrose via Dimensional Projection&quot;,&quot;subtitle&quot;:&quot;Deform a 5D hypercube into an exact Penrose tiling.&quot;,&quot;badges&quot;:[&quot;5D Cut-and-Project&quot;,&quot;Q(√5) Galois Mirror&quot;,&quot;Bragg Diffraction&quot;]}" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:20;"></div>
+      <video id="clip-1" class="clip" src="assets/clips/01-cut-and-project-warmup.mp4" data-start="3.2" data-duration="9" data-media-start="2.6" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:10;"></video>
+      <video id="clip-2" class="clip" src="assets/clips/02-ordinary-cube-and-slab.mp4" data-start="12.2" data-duration="9.35" data-media-start="2.5" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:11;"></video>
+      <video id="clip-3" class="clip" src="assets/clips/03-impossible-rotations-to-penrose.mp4" data-start="21.55" data-duration="19.35" data-media-start="33.85" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:12;"></video>
+      <video id="clip-4" class="clip" src="assets/clips/04-algebraic-sqrt5-mirror.mp4" data-start="40.9" data-duration="10.05" data-media-start="3.8" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:13;"></video>
+      <video id="clip-5" class="clip" src="assets/clips/05-hidden-lattice-recovery.mp4" data-start="50.95" data-duration="10.15" data-media-start="51.8" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:14;"></video>
+      <div id="banner-1" class="clip" data-composition-id="banner-1" data-composition-src="compositions/generated/banner-1.html" data-start="3.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:30;"></div>
+      <div id="banner-2" class="clip" data-composition-id="banner-2" data-composition-src="compositions/generated/banner-2.html" data-start="12.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:31;"></div>
+      <div id="banner-3" class="clip" data-composition-id="banner-3" data-composition-src="compositions/generated/banner-3.html" data-start="21.7" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:32;"></div>
+      <div id="banner-4" class="clip" data-composition-id="banner-4" data-composition-src="compositions/generated/banner-4.html" data-start="41.05" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:33;"></div>
+      <div id="banner-5" class="clip" data-composition-id="banner-5" data-composition-src="compositions/generated/banner-5.html" data-start="51.1" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:34;"></div>
+
+    <div id="outro" class="clip" data-composition-id="outro" data-composition-src="compositions/outro.html" data-variable-values="{&quot;durationSec&quot;:3.8,&quot;heading&quot;:&quot;Explore Penrose Projection&quot;,&quot;subtitle&quot;:&quot;Interactive 5D lattice lab — free in your browser.&quot;,&quot;url&quot;:&quot;math.cognotik.com/experiments/penrose-demo/&quot;,&quot;cta&quot;:&quot;Launch Lab&quot;}" data-start="61.1" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:80;"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

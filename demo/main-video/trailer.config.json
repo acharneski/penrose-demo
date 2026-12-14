@@ -1,0 +1,73 @@
+{
+  "projectName": "Penrose via Dimensional Projection",
+  "tagline": "Watch a 3D cubic lattice unfold from a 5D hypercube into an exact P3 Penrose tiling, a Q(√5) Galois mirror, and a 10-fold diffraction sandbox.",
+  "repoUrl": "math.cognotik.com/experiments/penrose-demo/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#070b12",
+    "surface": "#0f1624",
+    "brand": "#5eead4",
+    "accent": "#fbbf24",
+    "text": "#e2e8f0",
+    "textMuted": "#94a3b8"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Math",
+    "title": "Penrose via Dimensional Projection",
+    "subtitle": "Deform a 5D hypercube into an exact Penrose tiling.",
+    "badges": ["5D Cut-and-Project", "Q(√5) Galois Mirror", "Bragg Diffraction"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Explore Penrose Projection",
+    "subtitle": "Interactive 5D lattice lab — free in your browser.",
+    "url": "math.cognotik.com/experiments/penrose-demo/",
+    "cta": "Launch Lab"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 20,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-cut-and-project-warmup",
+      "label": "1D Cut-and-Project Warmup",
+      "startSec": 2.6,
+      "endSec": 11.6
+    },
+    {
+      "slug": "02-ordinary-cube-and-slab",
+      "label": "Ordinary 3D Cube & Cutting Slab",
+      "startSec": 2.5,
+      "endSec": 11.85
+    },
+    {
+      "slug": "03-impossible-rotations-to-penrose",
+      "label": "5D Rotations to Exact P3 Penrose",
+      "startSec": 33.85,
+      "endSec": 53.2
+    },
+    {
+      "slug": "04-algebraic-sqrt5-mirror",
+      "label": "Algebraic Q(√5) Galois Mirror",
+      "startSec": 3.8,
+      "endSec": 13.85
+    },
+    {
+      "slug": "05-hidden-lattice-recovery",
+      "label": "Hidden Lattice Recovery & Free Explore",
+      "startSec": 51.8,
+      "endSec": 61.95
+    }
+  ]
+}
