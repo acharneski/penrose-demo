@@ -57,7 +57,7 @@ Watch the live **2D diffraction spectrum `S(k)`** and **pair-vector angular hist
 ### Extra Controls & Demo Series
 - **Visual Layers** let you toggle the glowing cutting slab, 2D rhombi, basis & ghost axes, persistent landmarks, and exact P3 Penrose dual tiles.
 - **Unlock all controls (Free Explore)** at the bottom of the dock opens every slider and layer simultaneously at any stage.
-- A five-episode narrated walkthrough is also available in [`demo/series/index.html`](demo/series/index.html).
+- A five-episode narrated walkthrough is also available in [`demo/series/`](demo/series/).
 
 ---
 
