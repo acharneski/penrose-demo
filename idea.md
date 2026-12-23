@@ -377,4 +377,3 @@ The conceptual tagline practically writes itself:
 > **Penrose isn't disorder. It's a cube viewed from somewhere you can't look.**
 
 Strictly, *hypercube/hypercubic lattice*, but I'd happily sacrifice that precision on the landing page and reveal the correction interactively.
-

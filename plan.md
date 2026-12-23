@@ -45,11 +45,13 @@ penrose-demo/
 ### 3.1 Continuous $SO(5)$ Frame: Cube $\to$ Penrose
 
 We represent the 5D lattice $\mathbb{Z}^5$ viewed through an orthonormal $5 \times 5$ frame $M(\theta_4, \theta_5) \in SO(5)$ whose rows split into:
+
 - **Rows 0–1 ($E_\parallel$):** The 2D physical projection plane.
 - **Row 2 ($d$):** The 3rd visible spatial axis (normal to the 2D cutting plane in the 3D view).
 - **Rows 3–4 ($E_\perp^{\text{int}}$):** The 2D hidden perpendicular space.
 
 #### Boundary States
+
 1. **At $(\theta_4, \theta_5) = (0, 0)$:** $M(0, 0) = I_5$.
    - The 3D shadow $Q_3$ is spanned by $(e_1, e_2, e_3)$ — an ordinary 3D cubic lattice $\mathbb{Z}^3$.
    - Basis vectors $e_4, e_5$ project to $(0, 0, 0)$ in 3D and are shown in the UI as **ghost axes** with zero visible length.
@@ -60,9 +62,11 @@ We represent the 5D lattice $\mathbb{Z}^5$ viewed through an orthonormal $5 \tim
    - All five basis vectors $e_1, \dots, e_5$ project onto $E_\parallel$ as the five symmetric $72^\circ$-spaced Penrose directions, and onto $Q_3$ as a 5-fold symmetric umbrella.
 
 #### Smooth Two-Parameter Path
+
 Compute the principal matrix logarithm $A = \log(M_{\text{Penrose}}) \in \mathfrak{so}(5)$ (precomputed once analytically via its two $2 \times 2$ real Schur rotation blocks in orthogonal 2-planes, with rotation angles $\alpha_1, \alpha_2$). Then:
 $$M(\theta_4, \theta_5) = \exp\!\big(\theta_4 A_1 + \theta_5 A_2\big)$$
 where $A_1, A_2 \in \mathfrak{so}(5)$ are the two commuting plane-rotation generators of $A = A_1 + A_2$.
+
 - **Why this works well:**
   - $M(0, 0) = I_5$ exactly.
   - $M(1, 1) = M_{\text{Penrose}}$ exactly.
@@ -73,6 +77,7 @@ where $A_1, A_2 \in \mathfrak{so}(5)$ are the two commuting plane-rotation gener
 ### 3.2 Fast Cut-and-Project Lattice Generator (BFS)
 
 Enumerating $[-R, R]^5$ naively is $O((2R+1)^5)$ and too slow for 60fps interaction. Instead:
+
 1. Start a Breadth-First Search (BFS) from the integer origin $n = (0,0,0,0,0) \in \mathbb{Z}^5$ (or nearest lattice point to the slice offset $\gamma$).
 2. For each candidate $n \in \mathbb{Z}^5$, compute its projected coordinates $p = M(\theta_4, \theta_5)(n - \gamma)$:
    - Physical 2D: $(p_0, p_1)$, Slice height: $p_2$, Internal 2D: $(p_3, p_4)$.
@@ -87,6 +92,7 @@ Enumerating $[-R, R]^5$ naively is $O((2R+1)^5)$ and too slow for 60fps interact
 ### 3.3 Algebraic View ($\mathbb{Q}(\sqrt{5})$)
 
 At the Penrose orientation (and in the Stage 0 Fibonacci warmup):
+
 - Every projected 1D/2D coordinate belongs to $\mathbb{Z}[\phi]$ (or $\mathbb{Z}[\zeta_5]$ in 2D, whose real/projected components lie in $\mathbb{Q}(\sqrt{5})$).
 - Map each lattice point $n \in \mathbb{Z}^5$ to its exact algebraic pair:
   - **Physical embedding:** $x_\parallel = a + b\sqrt{5}$ (using $\cos\frac{2\pi}{5} = \frac{\sqrt{5}-1}{4}$).

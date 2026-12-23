@@ -29,24 +29,32 @@ Soon after, physical **quasicrystals** were discovered in aluminum–manganese a
 The workspace pairs a **3D lattice shadow** (drag to orbit, scroll to zoom), a **2D projected slice** (hover or click vertices), and an inset showing **perpendicular space (`E⊥`)** or the **diffraction spectrum**. A top stepper guides you through six chapters:
 
 ### Stage 0 — Line & Grid (`1D ← 2D`)
+
 A warm-up in two dimensions before going higher. A thin strip cuts through an ordinary 2D square grid (`ℤ²`) and drops the selected points onto a 1D line.
+
 - At a **rational slope** (such as `1/2`), the spacing along the line repeats periodically.
 - At the **golden slope** `1/φ ≈ 0.6180…`, the strip produces the aperiodic Fibonacci sequence of Long and Short intervals — ordered, deterministic, and non-repeating.
 
 ### Stage 1 — Ordinary Cube (`2D ← 3D`)
+
 Start on completely familiar ground: a 3D cubic lattice (`ℤ³`) intersected by a glowing cutting slab. Points inside the slab highlight in gold and project onto the 2D plane. Ordinary **Tilt X / Tilt Y** sliders and slab thickness controls show how 3D periodic structure produces regular 2D patterns.
 
 ### Stage 2 — Impossible Rotations (`3D ← 4D, 5D`)
+
 The cubic lattice was always a 3D shadow of `ℤ⁵` viewed where its fourth and fifth basis vectors (`e₄`, `e₅`) had zero visible length — drawn here as **ghost axes**. Unlocking **Rotate into Dim 4 (`θ₄`)** and **Rotate into Dim 5 (`θ₅`)** smoothly rotates the 5D frame through `SO(5)`. Persistent colored landmark vertices stay continuously identifiable as their hidden coordinates rotate into view, showing that the lattice is never replaced or distorted — only turned.
 
 ### Stage 3 — Penrose Emerges (`2D ← 5D`)
+
 Glide `(θ₄, θ₅)` to `(1, 1)` (or click **Glide to Penrose**). All five basis vectors `e₁…e₅` project into a symmetric five-pointed star, and flattening the selected 2-faces of `ℤ⁵` produces an exact **P3 Penrose tiling** of thick (72°) and thin (36°) rhombi. The inset panel shows the decagonal acceptance window in perpendicular space `E⊥`, where adjusting the **Window radius** adds or trims tiles cleanly.
 
 ### Stage 4 — The √5 Mirror (`ℚ(√5)`)
+
 Hover or click any vertex in the Penrose tiling to inspect its algebraic anatomy. Each `ℤ⁵` lattice index projects to an exact number `a + b√5` in the physical plane, and flipping the sign of `√5` (**Galois conjugation**, `a + b√5 ↦ a − b√5`) lands the vertex at its exact coordinate inside the hidden perpendicular window `E⊥`. The inspector displays the `ℤ⁵` index, physical coordinate, conjugate coordinate, and field norm `a² − 5b²` side by side.
 
 ### Stage 5 — Hide Orientation (Inverse Problem)
+
 The epilogue flips the question around: if you only see a 2D point cloud and the 3D parent lattice is veiled, can you still tell that a regular higher-dimensional grid is hiding behind it? Choose a **New Secret Angle**, then progressively degrade the 2D observation:
+
 1. **Exact 2D Projection**
 2. **Tight Windowed Cut**
 3. **Quantized Grid** (tunable step `Δ`)
@@ -55,6 +63,7 @@ The epilogue flips the question around: if you only see a 2D point cloud and the
 Watch the live **2D diffraction spectrum `S(k)`** and **pair-vector angular histogram** to see when sharp Bragg peaks still betray hidden integer regularity, and when degradation erases recoverability. Click **Reveal Hidden Lattice** to lift the veil.
 
 ### Extra Controls & Demo Series
+
 - **Visual Layers** let you toggle the glowing cutting slab, 2D rhombi, basis & ghost axes, persistent landmarks, and exact P3 Penrose dual tiles.
 - **Unlock all controls (Free Explore)** at the bottom of the dock opens every slider and layer simultaneously at any stage.
 - A five-episode narrated walkthrough is also available in [`demo/series/`](demo/series/).
