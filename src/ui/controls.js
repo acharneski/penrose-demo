@@ -73,6 +73,14 @@ export function initControls(app) {
     algConj: document.getElementById('alg-conj'),
     algNorm: document.getElementById('alg-norm'),
     algTableBody: document.getElementById('alg-table-body'),
+
+    // Standardized UI extras
+    telemetryStage: document.getElementById('telemetry-stage'),
+    analysisEmptyNote: document.getElementById('analysis-empty-note'),
+    btnJumpStage4: document.getElementById('btn-jump-stage4'),
+    btnJumpStage5: document.getElementById('btn-jump-stage5'),
+    btnResetCamera: document.getElementById('btn-reset-camera'),
+    btnResetDefaults: document.getElementById('btn-reset-defaults'),
   };
 
   // Build stage stepper buttons
@@ -95,6 +103,7 @@ export function initControls(app) {
     app.state.freeExplore = e.target.checked;
     syncUI();
     app.requestRender();
+    app.expConfig?.notifyChange();
   });
 
   // Stage 0 sliders & presets
@@ -102,21 +111,25 @@ export function initControls(app) {
     app.state.slope1D = parseFloat(e.target.value);
     syncUI();
     app.requestRender();
+    app.expConfig?.notifyChange();
   });
   els.sliderStrip1D.addEventListener('input', (e) => {
     app.state.strip1D = parseFloat(e.target.value);
     syncUI();
     app.requestRender();
+    app.expConfig?.notifyChange();
   });
   els.btnSlopeGolden.addEventListener('click', () => {
     app.state.slope1D = 1 / PHI;
     syncUI();
     app.requestRender();
+    app.expConfig?.notifyChange({ push: true });
   });
   els.btnSlopeRational.addEventListener('click', () => {
     app.state.slope1D = 0.5;
     syncUI();
     app.requestRender();
+    app.expConfig?.notifyChange({ push: true });
   });
 
   // 3D rotation sliders
@@ -124,11 +137,13 @@ export function initControls(app) {
     app.state.rotX = parseFloat(e.target.value);
     syncUI();
     app.requestRender(true);
+    app.expConfig?.notifyChange();
   });
   els.sliderRotY.addEventListener('input', (e) => {
     app.state.rotY = parseFloat(e.target.value);
     syncUI();
     app.requestRender(true);
+    app.expConfig?.notifyChange();
   });
 
   // Extra-dimensional rotation sliders (theta4, theta5)
@@ -138,6 +153,7 @@ export function initControls(app) {
     app.state.includeExtraDims = true;
     syncUI();
     app.requestRender(true);
+    app.expConfig?.notifyChange();
   });
   els.sliderTheta5.addEventListener('input', (e) => {
     app.cancelAnimation();
@@ -145,6 +161,7 @@ export function initControls(app) {
     app.state.includeExtraDims = true;
     syncUI();
     app.requestRender(true);
+    app.expConfig?.notifyChange();
   });
   els.btnGlidePenrose.addEventListener('click', () => app.animateThetaTo(1, 1, 1400));
   els.btnResetCube.addEventListener('click', () => app.animateThetaTo(0, 0, 1000));
@@ -154,33 +171,40 @@ export function initControls(app) {
     app.state.slabHalfThickness = parseFloat(e.target.value);
     syncUI();
     app.requestRender(true);
+    app.expConfig?.notifyChange();
   });
   els.sliderWindow.addEventListener('input', (e) => {
     app.state.windowRadius = parseFloat(e.target.value);
     syncUI();
     app.requestRender(true);
+    app.expConfig?.notifyChange();
   });
 
   // Display checkboxes
   els.chkSlab.addEventListener('change', (e) => {
     app.state.showSlab = e.target.checked;
     app.requestRender();
+    app.expConfig?.notifyChange();
   });
   els.chkRhombi.addEventListener('change', (e) => {
     app.state.showRhombi = e.target.checked;
     app.requestRender();
+    app.expConfig?.notifyChange();
   });
   els.chkGhost.addEventListener('change', (e) => {
     app.state.showGhostAxes = e.target.checked;
     app.requestRender();
+    app.expConfig?.notifyChange();
   });
   els.chkLandmarks.addEventListener('change', (e) => {
     app.state.showLandmarks = e.target.checked;
     app.requestRender();
+    app.expConfig?.notifyChange();
   });
   els.chkExactPenrose.addEventListener('change', (e) => {
     app.state.usePenroseRhombi = e.target.checked;
     app.requestRender(true);
+    app.expConfig?.notifyChange();
   });
 
   // Stage 5 Recovery controls
@@ -188,16 +212,19 @@ export function initControls(app) {
     app.state.degradeMode = e.target.value;
     syncUI();
     app.requestRender(true);
+    app.expConfig?.notifyChange();
   });
   els.sliderQuant.addEventListener('input', (e) => {
     app.state.quantStep = parseFloat(e.target.value);
     syncUI();
     app.requestRender(true);
+    app.expConfig?.notifyChange();
   });
   els.sliderNoise.addEventListener('input', (e) => {
     app.state.noiseAmp = parseFloat(e.target.value);
     syncUI();
     app.requestRender(true);
+    app.expConfig?.notifyChange();
   });
   els.btnRandomSecret.addEventListener('click', () => {
     // Pick either Penrose, cubic, or random intermediate hidden orientation
@@ -215,16 +242,48 @@ export function initControls(app) {
     app.state.veiled = true;
     syncUI();
     app.requestRender(true);
+    app.expConfig?.notifyChange({ push: true });
   });
   els.btnRevealVeil.addEventListener('click', () => {
     app.state.veiled = !app.state.veiled;
     syncUI();
     app.requestRender();
+    app.expConfig?.notifyChange();
   });
+
+  if (els.btnJumpStage4) {
+    els.btnJumpStage4.addEventListener('click', () => app.goToStage(4));
+  }
+  if (els.btnJumpStage5) {
+    els.btnJumpStage5.addEventListener('click', () => app.goToStage(5));
+  }
+  if (els.btnResetCamera) {
+    els.btnResetCamera.addEventListener('click', () => {
+      app.resetCamera();
+      window.ExperimentUI?.toast('Camera reset');
+    });
+  }
+  if (els.btnResetDefaults) {
+    els.btnResetDefaults.addEventListener('click', () => {
+      if (app.expConfig) {
+        app.expConfig.resetDefaults({ push: true });
+      } else {
+        app.resetCamera();
+        app.goToStage(1);
+      }
+    });
+  }
 
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (
+      e.target.tagName === 'INPUT' ||
+      e.target.tagName === 'SELECT' ||
+      e.target.tagName === 'TEXTAREA' ||
+      e.target.getAttribute?.('role') === 'tab'
+    ) {
+      return;
+    }
     if (e.key === 'ArrowRight') app.goToStage(Math.min(STAGES.length - 1, app.state.stage + 1));
     else if (e.key === 'ArrowLeft') app.goToStage(Math.max(0, app.state.stage - 1));
     else if (e.key === ' ') {
@@ -254,8 +313,12 @@ export function initControls(app) {
     els.stageBadge.textContent = st.dimBadge;
     els.stageTitle.textContent = st.title;
     els.stageNarrative.textContent = st.narrative;
+    if (els.telemetryStage) {
+      els.telemetryStage.textContent = `${st.id} · ${st.shortTitle}`;
+    }
     els.btnPrev.disabled = s.stage === 0;
     els.btnNext.disabled = s.stage === STAGES.length - 1;
+    els.chkFreeExplore.checked = !!s.freeExplore;
 
     // Control group visibility
     setVisible(els.grpLadder, !!st.controls.ladder1d);
@@ -266,6 +329,7 @@ export function initControls(app) {
     setVisible(els.grpDisplay, free || !!st.controls.display);
     setVisible(els.grpRecovery, !!st.controls.recovery);
     setVisible(els.grpAlgebra, !!st.controls.algebra);
+    setVisible(els.analysisEmptyNote, !st.controls.recovery && !st.controls.algebra);
 
     // Sync slider values & readouts
     els.sliderSlope1D.value = s.slope1D;

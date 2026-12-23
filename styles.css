@@ -1,185 +1,23 @@
-:root {
-  --bg: #070b12;
-  --surface: #0f1624;
-  --surface-2: #151e30;
-  --border: rgba(148, 163, 184, 0.16);
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --dim: #64748b;
-  --teal: #5eead4;
-  --amber: #fbbf24;
-  --blue: #60a5fa;
-  --rose: #fb7185;
-  --radius: 10px;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+/* Penrose via Dimensional Projection — experiment-specific overrides only.
+   Core layout, HUD, settings popup, docking, and mobile styles live in
+   Math/css/experiment-ui.css and Math/css/themes.css. */
 
 .hidden {
   display: none !important;
 }
 
-.app-shell {
+/* ── Stage Multi-Viewport Layout ────────────────────────────────────────── */
+
+.penrose-stage {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  overflow: hidden;
-}
-
-/* Header */
-.top-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 18px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-  flex-wrap: wrap;
-}
-
-.brand h1 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.brand .tagline {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: var(--muted);
-  font-style: italic;
-}
-
-.stepper {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.step-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(15, 23, 42, 0.6);
-  color: var(--muted);
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.step-pill:hover {
-  border-color: rgba(94, 234, 212, 0.45);
-  color: var(--text);
-}
-
-.step-pill.active {
-  background: rgba(45, 212, 191, 0.14);
-  border-color: var(--teal);
-  color: var(--teal);
-  font-weight: 600;
-}
-
-.step-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: rgba(148, 163, 184, 0.14);
-  font-size: 10.5px;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-}
-
-.step-pill.active .step-num {
-  background: var(--teal);
-  color: #071318;
-}
-
-/* Narrative Banner */
-.narrative-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 18px;
-  background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(15, 22, 36, 0.8));
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-}
-
-.narrative-copy {
-  max-width: 920px;
-}
-
-.narrative-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 3px;
-}
-
-.dim-badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(251, 191, 36, 0.14);
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  color: var(--amber);
-  font-size: 11px;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-weight: 600;
-}
-
-.narrative-head h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.narrative-copy p {
-  margin: 0;
-  font-size: 12.8px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-.narrative-nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-/* Main Content Area */
-.workspace {
-  display: flex;
-  flex: 1;
-  min-height: 0;
 }
 
 .viewports {
   flex: 1;
   min-width: 0;
-  padding: 12px;
+  min-height: 0;
+  padding: calc(56px + env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
 }
@@ -189,6 +27,10 @@ html, body {
   display: flex;
   flex-direction: column;
   min-height: 0;
+}
+
+.panel-ladder {
+  flex: 1;
 }
 
 .view-split {
@@ -204,9 +46,9 @@ html, body {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: var(--exp-surface);
+  border: 1px solid var(--exp-border);
+  border-radius: var(--exp-radius-md);
   overflow: hidden;
   min-height: 0;
 }
@@ -232,13 +74,18 @@ html, body {
   left: 10px;
   z-index: 2;
   padding: 3px 8px;
-  border-radius: 6px;
-  background: rgba(7, 11, 18, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: var(--exp-radius-sm);
+  background: color-mix(in oklab, var(--exp-bg) 78%, transparent);
+  border: 1px solid var(--exp-border);
+  backdrop-filter: blur(8px);
   font-size: 11px;
   font-weight: 600;
-  color: var(--text);
+  color: var(--exp-text);
   pointer-events: none;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .panel-hint {
@@ -247,151 +94,140 @@ html, body {
   right: 10px;
   z-index: 2;
   font-size: 10.5px;
-  color: var(--dim);
+  color: var(--exp-text-muted);
   pointer-events: none;
-}
-
-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 #canvas-3d {
   cursor: grab;
 }
 
+#canvas-3d.is-orbiting,
 #canvas-3d:active {
   cursor: grabbing;
 }
 
-/* Control Sidebar */
-.control-dock {
-  width: 292px;
-  flex-shrink: 0;
-  background: var(--surface);
-  border-left: 1px solid var(--border);
-  padding: 12px 14px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+/* ── HUD Telemetry Badge ────────────────────────────────────────────────── */
 
-.ctrl-group {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.ctrl-group h3 {
-  margin: 0;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-
-.slider-row {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.slider-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-}
-
-.slider-val {
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  color: var(--teal);
-  font-size: 11.5px;
-}
-
-input[type="range"] {
-  width: 100%;
-  accent-color: var(--teal);
-  cursor: pointer;
-}
-
-.extra-slider input[type="range"] {
-  accent-color: var(--amber);
-}
-
-.extra-slider .slider-val {
-  color: var(--amber);
-}
-
-.btn-row {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-button.btn {
-  padding: 6px 10px;
-  border-radius: 7px;
-  border: 1px solid var(--border);
-  background: rgba(30, 41, 59, 0.85);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-button.btn:hover:not(:disabled) {
-  border-color: rgba(94, 234, 212, 0.55);
-  background: rgba(45, 212, 191, 0.14);
-}
-
-button.btn:disabled {
-  opacity: 0.38;
-  cursor: not-allowed;
-}
-
-button.btn-primary {
-  background: rgba(45, 212, 191, 0.18);
-  border-color: rgba(94, 234, 212, 0.55);
-  color: var(--teal);
-}
-
-button.btn-amber {
-  background: rgba(251, 191, 36, 0.14);
-  border-color: rgba(251, 191, 36, 0.45);
-  color: var(--amber);
-}
-
-.check-row {
-  display: flex;
+.penrose-telemetry {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--text);
-  cursor: pointer;
+  gap: 6px;
 }
 
-.check-row input {
-  accent-color: var(--teal);
+.dim-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--exp-radius-sm);
+  background: color-mix(in oklab, var(--exp-warning) 16%, transparent);
+  border: 1px solid color-mix(in oklab, var(--exp-warning) 42%, transparent);
+  color: var(--exp-warning);
+  font-size: 10.5px;
+  font-family: var(--exp-font-mono);
+  font-weight: 600;
 }
 
-select {
-  width: 100%;
+/* ── Dimensional Stepper inside Settings ────────────────────────────────── */
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 12px;
+  border-radius: var(--exp-radius-sm);
+  border: 1px solid var(--exp-border);
+  background: color-mix(in oklab, var(--exp-surface-elevated) 75%, transparent);
+  color: var(--exp-text-muted);
+  font: 500 11.5px / 1.2 var(--exp-font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--exp-transition),
+    border-color var(--exp-transition),
+    color var(--exp-transition);
 }
 
-/* Algebraic Inspector */
+.step-pill:hover,
+.step-pill:focus-visible {
+  border-color: var(--exp-accent);
+  color: var(--exp-text);
+  outline: none;
+}
+
+.step-pill.active {
+  background: color-mix(in oklab, var(--exp-accent) 18%, var(--exp-surface-elevated));
+  border-color: var(--exp-accent);
+  color: var(--exp-text);
+  font-weight: 600;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--exp-text-muted) 18%, transparent);
+  font-size: 10.5px;
+  font-family: var(--exp-font-mono);
+}
+
+.step-pill.active .step-num {
+  background: var(--exp-accent);
+  color: var(--exp-on-accent);
+}
+
+.step-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.penrose-stage-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.penrose-stage-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--exp-text);
+}
+
+/* ── Accent Overrides for Extra-Dim Controls ────────────────────────────── */
+
+.extra-slider input[type='range'] {
+  accent-color: var(--exp-warning);
+}
+
+.extra-slider .exp-value {
+  color: var(--exp-warning);
+}
+
+.btn-amber {
+  background: color-mix(in oklab, var(--exp-warning) 16%, var(--exp-surface-elevated));
+  border-color: color-mix(in oklab, var(--exp-warning) 48%, transparent);
+  color: var(--exp-warning);
+}
+
+.btn-amber:hover,
+.btn-amber:focus-visible {
+  border-color: var(--exp-warning);
+  background: color-mix(in oklab, var(--exp-warning) 26%, var(--exp-surface-elevated));
+}
+
+/* ── Stage 4 Algebraic Inspector ────────────────────────────────────────── */
+
 .alg-grid {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -400,40 +236,42 @@ select {
 }
 
 .alg-key {
-  color: var(--muted);
+  color: var(--exp-text-muted);
 }
 
 .alg-val {
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--exp-font-mono);
+  font-variant-numeric: tabular-nums;
   text-align: right;
+  color: var(--exp-text);
 }
 
 .mono-teal {
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  color: var(--teal);
+  font-family: var(--exp-font-mono);
+  color: var(--exp-accent);
 }
 
 .mono-amber {
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  color: var(--amber);
+  font-family: var(--exp-font-mono);
+  color: var(--exp-warning);
 }
 
 .alg-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 10.5px;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .alg-table th,
 .alg-table td {
-  padding: 3px 4px;
+  padding: 4px;
   text-align: left;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  border-bottom: 1px solid color-mix(in oklab, var(--exp-border) 50%, transparent);
 }
 
 .alg-table th {
-  color: var(--dim);
+  color: var(--exp-text-muted);
   font-weight: 600;
 }
 
@@ -443,39 +281,54 @@ select {
 
 .alg-table tbody tr:hover,
 .alg-table tbody tr.selected-row {
-  background: rgba(56, 189, 248, 0.15);
+  background: color-mix(in oklab, var(--exp-accent) 18%, transparent);
 }
+
+/* ── Stage 5 Secret Pill ────────────────────────────────────────────────── */
 
 .secret-pill {
   padding: 6px 8px;
-  border-radius: 6px;
-  background: rgba(7, 11, 18, 0.7);
-  border: 1px solid var(--border);
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  border-radius: var(--exp-radius-sm);
+  background: color-mix(in oklab, var(--exp-bg) 75%, var(--exp-surface));
+  border: 1px solid var(--exp-border);
+  font-family: var(--exp-font-mono);
   font-size: 11px;
-  color: var(--amber);
+  color: var(--exp-warning);
 }
 
-.dock-footer {
-  margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-  font-size: 11px;
-  color: var(--dim);
-}
+/* ── Responsive Split Viewports ─────────────────────────────────────────── */
 
-@media (max-width: 960px) {
-  .workspace {
-    flex-direction: column;
-  }
-  .control-dock {
-    width: 100%;
-    max-height: 36vh;
-    border-left: none;
-    border-top: 1px solid var(--border);
-  }
+@media (max-width: 760px) {
   .view-split {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 170px;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1.15fr 1fr 150px;
+    gap: 8px;
+  }
+
+  .panel-3d {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+  }
+
+  .panel-2d {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+  }
+
+  .panel-inset {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+  }
+}
+
+@media (max-width: 640px) {
+  .viewports {
+    padding: calc(50px + env(safe-area-inset-top)) 6px max(6px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (pointer: coarse) {
+  .step-pill {
+    min-height: var(--exp-touch-min);
   }
 }

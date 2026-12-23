@@ -58,29 +58,51 @@ export class OrbitCamera3D {
   }
 
   attachPointerControls(canvas, onChange) {
-    let dragging = false;
-    let lastX = 0;
-    let lastY = 0;
+    const pointers = new Map();
+    let lastPinchDist = 0;
+
+    const getPinchDist = () => {
+      const pts = [...pointers.values()];
+      if (pts.length < 2) return 0;
+      return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    };
 
     const onDown = (e) => {
-      if (e.button !== 0) return;
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try {
+        canvas.setPointerCapture(e.pointerId);
+      } catch (_) {}
+      if (pointers.size === 2) {
+        lastPinchDist = getPinchDist();
+      }
+      canvas.classList.toggle('is-orbiting', pointers.size === 1);
     };
     const onMove = (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      this.yaw -= dx * 0.0075;
-      this.pitch = clamp(this.pitch + dy * 0.0075, -Math.PI * 0.48, Math.PI * 0.48);
-      onChange();
+      const prev = pointers.get(e.pointerId);
+      if (!prev) return;
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      prev.x = e.clientX;
+      prev.y = e.clientY;
+
+      if (pointers.size === 1) {
+        this.yaw -= dx * 0.0075;
+        this.pitch = clamp(this.pitch + dy * 0.0075, -Math.PI * 0.48, Math.PI * 0.48);
+        onChange();
+      } else if (pointers.size === 2) {
+        const dist = getPinchDist();
+        if (lastPinchDist > 0 && dist > 0) {
+          this.distance = clamp(this.distance * (lastPinchDist / dist), 4.2, 18);
+          onChange();
+        }
+        lastPinchDist = dist;
+      }
     };
     const onUp = (e) => {
-      dragging = false;
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) lastPinchDist = 0;
+      canvas.classList.toggle('is-orbiting', pointers.size === 1);
       try {
         canvas.releasePointerCapture(e.pointerId);
       } catch (_) {}

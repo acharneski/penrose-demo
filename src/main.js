@@ -1,6 +1,7 @@
 // Main application controller: state store, geometry caching, animation loop,
 // linked hover/selection across 3D, 2D, E_perp, and Q(sqrt(5)) views.
 
+import { createExperimentConfig } from '../../../js/experiment-config.js';
 import {
   DEFAULT_PENROSE_GAMMA,
   PHI,
@@ -18,6 +19,47 @@ import { render2DSlice } from './viz/canvas2d.js';
 import { render3DShadow } from './viz/canvas3d.js';
 import { renderLadder1D } from './viz/ladder1d.js';
 import { renderPerpWindow, renderRecoverySpectrum } from './viz/windowInset.js';
+
+const DEFAULT_SLOPE_1D = Math.round((1 / PHI) * 10000) / 10000;
+
+const CONFIG_SCHEMA = {
+  stage: { type: 'int', min: 0, max: STAGES.length - 1, default: 1, urlKey: 'st' },
+  freeExplore: { type: 'bool', default: false, urlKey: 'free' },
+  slope1D: { type: 'float', min: 0, max: 1.2, precision: 4, default: DEFAULT_SLOPE_1D, urlKey: 'm' },
+  strip1D: { type: 'float', min: 0.2, max: 1.1, precision: 2, default: 0.69, urlKey: 's1d' },
+  theta4: { type: 'float', min: 0, max: 1, precision: 3, default: 0, urlKey: 't4' },
+  theta5: { type: 'float', min: 0, max: 1, precision: 3, default: 0, urlKey: 't5' },
+  rotX: { type: 'float', min: -1.57, max: 1.57, precision: 2, default: 0, urlKey: 'rx' },
+  rotY: { type: 'float', min: -1.57, max: 1.57, precision: 2, default: 0, urlKey: 'ry' },
+  slabHalfThickness: { type: 'float', min: 0.15, max: 1.6, precision: 2, default: 0.55, urlKey: 'slab' },
+  windowRadius: { type: 'float', min: 0.45, max: 1.6, precision: 2, default: 1.05, urlKey: 'win' },
+  includeExtraDims: { type: 'bool', default: false, urlKey: 'extra' },
+  usePenroseRhombi: { type: 'bool', default: false, urlKey: 'p3' },
+  showSlab: { type: 'bool', default: true, urlKey: 'sslab' },
+  showEdges: { type: 'bool', default: true, urlKey: 'sedges' },
+  showRhombi: { type: 'bool', default: true, urlKey: 'srhomb' },
+  showGhostAxes: { type: 'bool', default: true, urlKey: 'sghost' },
+  showLandmarks: { type: 'bool', default: true, urlKey: 'sland' },
+  windowMode: { type: 'enum', options: ['perp', 'galois', 'spectrum'], default: 'perp', urlKey: 'wmode' },
+  veiled: { type: 'bool', default: false, urlKey: 'veil' },
+  degradeMode: { type: 'enum', options: ['exact', 'windowed', 'quantized', 'noisy'], default: 'exact', urlKey: 'deg' },
+  quantStep: { type: 'float', min: 0.05, max: 0.55, precision: 2, default: 0.22, urlKey: 'quant' },
+  noiseAmp: { type: 'float', min: 0, max: 0.45, precision: 2, default: 0.14, urlKey: 'noise' },
+  camera: {
+    type: 'json',
+    category: 'camera',
+    default: { yaw: 0.64, pitch: 0.42, distance: 9.0 },
+  },
+};
+
+const PRESETS = {
+  ladder: { label: 'Line & Grid (1D ← 2D)', params: { stage: 0, ...STAGES[0].defaults } },
+  cube: { label: 'Ordinary Cube (2D ← 3D)', params: { stage: 1, ...STAGES[1].defaults } },
+  rotations: { label: 'Impossible Rotations', params: { stage: 2, ...STAGES[2].defaults } },
+  penrose: { label: 'Penrose Emerges (P3)', params: { stage: 3, ...STAGES[3].defaults } },
+  galois: { label: 'The √5 Mirror', params: { stage: 4, ...STAGES[4].defaults } },
+  recovery: { label: 'Hide Orientation (Inverse)', params: { stage: 5, ...STAGES[5].defaults } },
+};
 
 const app = {
   state: {
@@ -77,6 +119,7 @@ const app = {
 
   camera: new OrbitCamera3D({ yaw: 0.64, pitch: 0.42, distance: 9.0 }),
   ui: null,
+  expConfig: null,
 
   els: {},
 
@@ -98,6 +141,7 @@ const app = {
     // 3D camera drag/zoom
     this.camera.attachPointerControls(this.els.canvas3D, () => {
       this.requestRender(false);
+      this.expConfig?.notifyChange();
     });
 
     // Linked hover & click picking on 2D and 3D canvases
@@ -106,8 +150,117 @@ const app = {
 
     window.addEventListener('resize', () => this.requestRender(false));
 
-    this.goToStage(1);
+    const stageEl = document.getElementById('stage');
+    if (stageEl && typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => this.requestRender(false)).observe(stageEl);
+    }
+    document.addEventListener('themechange', () => this.requestRender(false));
+
+    this.applyStageLayout(this.state.stage);
+    this.ui.syncUI();
+
+    this.expConfig = createExperimentConfig({
+      slug: 'penrose-demo',
+      version: 1,
+      schema: CONFIG_SCHEMA,
+      presets: PRESETS,
+      getState: () => this.getConfigState(),
+      applyState: (s) => this.applyConfigState(s),
+      isRunning: () => Boolean(this.anim),
+      onVisibilityPause: () => this.cancelAnimation(),
+      onLaunchFlags: ({ autoplay }) => {
+        if (autoplay === true) {
+          if (this.state.stage === 2 || this.state.stage === 3) {
+            const target = this.state.theta4 > 0.5 && this.state.theta5 > 0.5 ? 0 : 1;
+            this.animateThetaTo(target, target, 1400);
+          }
+        } else if (autoplay === false) {
+          this.cancelAnimation();
+        }
+      },
+    });
+
     requestAnimationFrame((t) => this.loop(t));
+  },
+
+  getConfigState() {
+    const s = this.state;
+    return {
+      stage: s.stage,
+      freeExplore: s.freeExplore,
+      slope1D: s.slope1D,
+      strip1D: s.strip1D,
+      theta4: s.theta4,
+      theta5: s.theta5,
+      rotX: s.rotX,
+      rotY: s.rotY,
+      slabHalfThickness: s.slabHalfThickness,
+      windowRadius: s.windowRadius,
+      includeExtraDims: s.includeExtraDims,
+      usePenroseRhombi: s.usePenroseRhombi,
+      showSlab: s.showSlab,
+      showEdges: s.showEdges,
+      showRhombi: s.showRhombi,
+      showGhostAxes: s.showGhostAxes,
+      showLandmarks: s.showLandmarks,
+      windowMode: s.windowMode,
+      veiled: s.veiled,
+      degradeMode: s.degradeMode,
+      quantStep: s.quantStep,
+      noiseAmp: s.noiseAmp,
+      camera: {
+        yaw: Math.round(this.camera.yaw * 1000) / 1000,
+        pitch: Math.round(this.camera.pitch * 1000) / 1000,
+        distance: Math.round(this.camera.distance * 1000) / 1000,
+      },
+    };
+  },
+
+  applyConfigState(s) {
+    this.cancelAnimation();
+    const st = this.state;
+    st.stage = s.stage;
+    st.freeExplore = s.freeExplore;
+    st.slope1D = s.slope1D;
+    st.strip1D = s.strip1D;
+    st.theta4 = s.theta4;
+    st.theta5 = s.theta5;
+    st.rotX = s.rotX;
+    st.rotY = s.rotY;
+    st.slabHalfThickness = s.slabHalfThickness;
+    st.windowRadius = s.windowRadius;
+    st.includeExtraDims = s.includeExtraDims;
+    st.usePenroseRhombi = s.usePenroseRhombi;
+    st.showSlab = s.showSlab;
+    st.showEdges = s.showEdges;
+    st.showRhombi = s.showRhombi;
+    st.showGhostAxes = s.showGhostAxes;
+    st.showLandmarks = s.showLandmarks;
+    st.windowMode = s.windowMode;
+    st.veiled = s.veiled;
+    st.degradeMode = s.degradeMode;
+    st.quantStep = s.quantStep;
+    st.noiseAmp = s.noiseAmp;
+
+    if (s.camera && typeof s.camera === 'object') {
+      if (Number.isFinite(s.camera.yaw)) this.camera.yaw = s.camera.yaw;
+      if (Number.isFinite(s.camera.pitch)) this.camera.pitch = s.camera.pitch;
+      if (Number.isFinite(s.camera.distance)) {
+        this.camera.distance = Math.max(4.2, Math.min(18, s.camera.distance));
+      }
+    }
+
+    this.applyStageLayout(st.stage);
+    this.ui.syncUI();
+    this.requestRender(true);
+  },
+
+  resetCamera() {
+    this.camera.yaw = 0.64;
+    this.camera.pitch = 0.42;
+    this.camera.distance = 9.0;
+    this.requestRender(false);
+    this.expConfig?.notifyChange();
   },
 
   attachPicking(canvas, getHits) {
@@ -177,32 +330,9 @@ const app = {
     this.ui.updateAlgebraInspector(target, verts);
   },
 
-  goToStage(id) {
-    this.cancelAnimation();
+  applyStageLayout(id) {
     const st = STAGES[id];
     if (!st) return;
-
-    const prevTheta4 = this.state.theta4;
-    const prevTheta5 = this.state.theta5;
-    const prevStage = this.state.stage;
-
-    this.state.stage = id;
-    Object.assign(this.state, st.defaults);
-
-    // Smoothly animate theta4/theta5 when stepping between stages 1, 2, 3
-    if (
-      st.layout !== 'ladder1d' &&
-      prevStage >= 1 &&
-      prevStage <= 3 &&
-      id >= 1 &&
-      id <= 3 &&
-      (Math.abs(prevTheta4 - st.defaults.theta4) > 0.01 ||
-        Math.abs(prevTheta5 - st.defaults.theta5) > 0.01)
-    ) {
-      this.state.theta4 = prevTheta4;
-      this.state.theta5 = prevTheta5;
-      this.animateThetaTo(st.defaults.theta4, st.defaults.theta5, 950);
-    }
 
     // Toggle Stage 0 vs Split layout
     const isLadder = st.layout === 'ladder1d';
@@ -231,9 +361,39 @@ const app = {
       this.els.label2D.textContent = 'Observed 2D Point Cloud';
       this.els.labelInset.textContent = 'Recovery Probe: 2D Diffraction & Pair Angles';
     }
+  },
 
+  goToStage(id) {
+    this.cancelAnimation();
+    const st = STAGES[id];
+    if (!st) return;
+
+    const prevTheta4 = this.state.theta4;
+    const prevTheta5 = this.state.theta5;
+    const prevStage = this.state.stage;
+
+    this.state.stage = id;
+    Object.assign(this.state, st.defaults);
+
+    // Smoothly animate theta4/theta5 when stepping between stages 1, 2, 3
+    if (
+      st.layout !== 'ladder1d' &&
+      prevStage >= 1 &&
+      prevStage <= 3 &&
+      id >= 1 &&
+      id <= 3 &&
+      (Math.abs(prevTheta4 - st.defaults.theta4) > 0.01 ||
+        Math.abs(prevTheta5 - st.defaults.theta5) > 0.01)
+    ) {
+      this.state.theta4 = prevTheta4;
+      this.state.theta5 = prevTheta5;
+      this.animateThetaTo(st.defaults.theta4, st.defaults.theta5, 950);
+    }
+
+    this.applyStageLayout(id);
     this.ui.syncUI();
     this.requestRender(true);
+    this.expConfig?.notifyChange({ push: true });
   },
 
   animateThetaTo(target4, target5, duration = 1200) {
@@ -402,6 +562,7 @@ const app = {
         this.state.theta5 = this.anim.to5;
         this.anim = null;
         this.ui.syncUI();
+        this.expConfig?.notifyChange();
       }
     }
 
