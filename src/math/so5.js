@@ -7,7 +7,17 @@
 // At (1, 1): M = M_Penrose exactly.
 // For all (theta4, theta5): M^T M = I_5 and det(M) = +1.
 
-import { dot, matIdentity, matMul, matTranspose, matVec, norm, normalize, scale, sub } from './vec.js';
+import {
+  dot,
+  matIdentity,
+  matMul,
+  matTranspose,
+  matVec,
+  norm,
+  normalize,
+  scale,
+  sub,
+} from './vec.js';
 
 function det5(M) {
   // Gaussian elimination with partial pivoting for 5x5 determinant
@@ -76,7 +86,8 @@ function jacobiSymmetric5(S) {
         if (Math.abs(apq) > maxOff) maxOff = Math.abs(apq);
         if (Math.abs(apq) < 1e-15) continue;
         const tau = (A[q][q] - A[p][p]) / (2 * apq);
-        const t = tau >= 0 ? 1 / (tau + Math.sqrt(1 + tau * tau)) : -1 / (-tau + Math.sqrt(1 + tau * tau));
+        const t =
+          tau >= 0 ? 1 / (tau + Math.sqrt(1 + tau * tau)) : -1 / (-tau + Math.sqrt(1 + tau * tau));
         const c = 1 / Math.sqrt(1 + t * t);
         const s = t * c;
 
@@ -126,7 +137,10 @@ function decomposeSO5(M) {
   const order = [0, 1, 2, 3, 4].sort((a, b) => values[b] - values[a]);
 
   const planes = [];
-  for (const [idxA, idxB] of [[order[1], order[2]], [order[3], order[4]]]) {
+  for (const [idxA, idxB] of [
+    [order[1], order[2]],
+    [order[3], order[4]],
+  ]) {
     const p = normalize(cols[idxA]);
     // Re-orthogonalize q against p
     let q = sub(cols[idxB], scale(p, dot(cols[idxB], p)));

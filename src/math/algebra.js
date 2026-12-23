@@ -39,7 +39,7 @@ export function formatQSqrt5(aNum4, bNum4) {
     parts.push(formatQuarter(aNum4));
   }
   if (bNum4 !== 0) {
-    const sign = bNum4 < 0 ? (parts.length ? ' − ' : '−') : (parts.length ? ' + ' : '');
+    const sign = bNum4 < 0 ? (parts.length ? ' − ' : '−') : parts.length ? ' + ' : '';
     const absB = Math.abs(bNum4);
     const coeff = absB === 4 ? '' : `${formatQuarter(absB)}`;
     parts.push(`${sign}${coeff}√5`);
@@ -55,7 +55,7 @@ export function computeAlgebraicCoords(n) {
   const [n0, n1, n2, n3, n4] = n;
   // x_raw = (4*n0 - n1 - n2 - n3 - n4)/4 + ((n1 + n4) - (n2 + n3))/4 * sqrt(5)
   const aNum4 = 4 * n0 - (n1 + n2 + n3 + n4);
-  const bNum4 = (n1 + n4) - (n2 + n3);
+  const bNum4 = n1 + n4 - (n2 + n3);
 
   const a = aNum4 / 4;
   const b = bNum4 / 4;

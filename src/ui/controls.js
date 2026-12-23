@@ -88,7 +88,9 @@ export function initControls(app) {
 
   // Navigation buttons
   els.btnPrev.addEventListener('click', () => app.goToStage(Math.max(0, app.state.stage - 1)));
-  els.btnNext.addEventListener('click', () => app.goToStage(Math.min(STAGES.length - 1, app.state.stage + 1)));
+  els.btnNext.addEventListener('click', () =>
+    app.goToStage(Math.min(STAGES.length - 1, app.state.stage + 1))
+  );
   els.chkFreeExplore.addEventListener('change', (e) => {
     app.state.freeExplore = e.target.checked;
     syncUI();

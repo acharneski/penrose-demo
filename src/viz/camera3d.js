@@ -26,8 +26,10 @@ export class OrbitCamera3D {
 
   // Transform world (x, y, z) where z is up (slice normal) into camera space
   worldToCamera(x, y, z) {
-    const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw);
-    const cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
+    const cy = Math.cos(this.yaw),
+      sy = Math.sin(this.yaw);
+    const cp = Math.cos(this.pitch),
+      sp = Math.sin(this.pitch);
 
     // Rotate around z-axis by yaw
     const x1 = cy * x - sy * y;
@@ -79,7 +81,9 @@ export class OrbitCamera3D {
     };
     const onUp = (e) => {
       dragging = false;
-      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      try {
+        canvas.releasePointerCapture(e.pointerId);
+      } catch (_) {}
     };
     const onWheel = (e) => {
       e.preventDefault();

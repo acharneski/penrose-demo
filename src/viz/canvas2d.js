@@ -6,21 +6,24 @@
 import { BASIS_COLORS, BASIS_LABELS, getProjectedBasis } from '../math/so5.js';
 import { resizeHiDPICanvas } from './camera3d.js';
 
-export function render2DSlice(canvas, {
-  lattice,
-  penroseData = null,
-  M5,
-  usePenroseRhombi = false,
-  showRhombi = true,
-  showEdges = true,
-  showLandmarks = true,
-  showBasisRosette = true,
-  zoom = 1.0,
-  hoveredKey = null,
-  selectedKey = null,
-  degradedPoints = null, // Stage 5 point cloud
-  quantGridStep = null,
-}) {
+export function render2DSlice(
+  canvas,
+  {
+    lattice,
+    penroseData = null,
+    M5,
+    usePenroseRhombi = false,
+    showRhombi = true,
+    showEdges = true,
+    showLandmarks = true,
+    showBasisRosette = true,
+    zoom = 1.0,
+    hoveredKey = null,
+    selectedKey = null,
+    degradedPoints = null, // Stage 5 point cloud
+    quantGridStep = null,
+  }
+) {
   const { ctx, width, height } = resizeHiDPICanvas(canvas);
 
   // Dark canvas background
@@ -40,10 +43,16 @@ export function render2DSlice(canvas, {
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
       ctx.lineWidth = 1;
       for (let x = cx % pxStep; x < width; x += pxStep) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
       }
       for (let y = cy % pxStep; y < height; y += pxStep) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
       }
       ctx.restore();
     }

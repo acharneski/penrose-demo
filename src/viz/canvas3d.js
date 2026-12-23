@@ -7,22 +7,33 @@
 import { BASIS_COLORS, BASIS_LABELS, getProjectedBasis } from '../math/so5.js';
 import { resizeHiDPICanvas } from './camera3d.js';
 
-export function render3DShadow(canvas, camera, {
-  lattice,
-  M5,
-  slabHalfThickness,
-  showSlab = true,
-  showEdges = true,
-  showGhostAxes = true,
-  showLandmarks = true,
-  hoveredKey = null,
-  selectedKey = null,
-  veiled = false,
-}) {
+export function render3DShadow(
+  canvas,
+  camera,
+  {
+    lattice,
+    M5,
+    slabHalfThickness,
+    showSlab = true,
+    showEdges = true,
+    showGhostAxes = true,
+    showLandmarks = true,
+    hoveredKey = null,
+    selectedKey = null,
+    veiled = false,
+  }
+) {
   const { ctx, width, height } = resizeHiDPICanvas(canvas);
 
   // Background gradient
-  const bg = ctx.createRadialGradient(width * 0.5, height * 0.45, 20, width * 0.5, height * 0.5, Math.max(width, height) * 0.72);
+  const bg = ctx.createRadialGradient(
+    width * 0.5,
+    height * 0.45,
+    20,
+    width * 0.5,
+    height * 0.5,
+    Math.max(width, height) * 0.72
+  );
   bg.addColorStop(0, '#121928');
   bg.addColorStop(1, '#090d16');
   ctx.fillStyle = bg;
@@ -38,7 +49,11 @@ export function render3DShadow(canvas, camera, {
     ctx.fillText('3D Parent Shadow Veiled', width * 0.5, height * 0.5 - 12);
     ctx.fillStyle = '#64748b';
     ctx.font = '13px system-ui, -apple-system, sans-serif';
-    ctx.fillText('Inspect the 2D projection & diffraction spectrum, then reveal.', width * 0.5, height * 0.5 + 14);
+    ctx.fillText(
+      'Inspect the 2D projection & diffraction spectrum, then reveal.',
+      width * 0.5,
+      height * 0.5 + 14
+    );
     ctx.restore();
     return { hitNodes: [] };
   }

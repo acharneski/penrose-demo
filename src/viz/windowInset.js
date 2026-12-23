@@ -7,15 +7,18 @@ import { resizeHiDPICanvas } from './camera3d.js';
 /**
  * Render the 2D perpendicular acceptance window (u, v) = E_perp.
  */
-export function renderPerpWindow(canvas, {
-  lattice,
-  penroseData = null,
-  usePenroseRhombi = false,
-  windowRadius = 1.05,
-  hoveredKey = null,
-  selectedKey = null,
-  mode = 'perp', // 'perp' | 'galois'
-}) {
+export function renderPerpWindow(
+  canvas,
+  {
+    lattice,
+    penroseData = null,
+    usePenroseRhombi = false,
+    windowRadius = 1.05,
+    hoveredKey = null,
+    selectedKey = null,
+    mode = 'perp', // 'perp' | 'galois'
+  }
+) {
   const { ctx, width, height } = resizeHiDPICanvas(canvas);
 
   ctx.fillStyle = '#0c111d';
@@ -28,8 +31,10 @@ export function renderPerpWindow(canvas, {
   ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(0, cy); ctx.lineTo(width, cy);
-  ctx.moveTo(cx, 0); ctx.lineTo(cx, height);
+  ctx.moveTo(0, cy);
+  ctx.lineTo(width, cy);
+  ctx.moveTo(cx, 0);
+  ctx.lineTo(cx, height);
   ctx.stroke();
 
   const pts = usePenroseRhombi && penroseData ? penroseData.vertices : lattice.acceptedNodes;
@@ -46,8 +51,10 @@ export function renderPerpWindow(canvas, {
     ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
-    ctx.moveTo(0, cy - bandH); ctx.lineTo(width, cy - bandH);
-    ctx.moveTo(0, cy + bandH); ctx.lineTo(width, cy + bandH);
+    ctx.moveTo(0, cy - bandH);
+    ctx.lineTo(width, cy - bandH);
+    ctx.moveTo(0, cy + bandH);
+    ctx.lineTo(width, cy + bandH);
     ctx.stroke();
     ctx.setLineDash([]);
 

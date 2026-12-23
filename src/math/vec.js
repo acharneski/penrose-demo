@@ -35,11 +35,7 @@ export function scale(a, s) {
 }
 
 export function cross3(a, b) {
-  return [
-    a[1] * b[2] - a[2] * b[1],
-    a[2] * b[0] - a[0] * b[2],
-    a[0] * b[1] - a[1] * b[0],
-  ];
+  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 }
 
 export function matIdentity(n) {
@@ -96,9 +92,12 @@ export function matVec(A, v) {
 
 // 3x3 rotation from Euler angles (rx, ry, rz) in radians: Rz * Ry * Rx
 export function mat3FromEuler(rx, ry, rz) {
-  const cx = Math.cos(rx), sx = Math.sin(rx);
-  const cy = Math.cos(ry), sy = Math.sin(ry);
-  const cz = Math.cos(rz), sz = Math.sin(rz);
+  const cx = Math.cos(rx),
+    sx = Math.sin(rx);
+  const cy = Math.cos(ry),
+    sy = Math.sin(ry);
+  const cz = Math.cos(rz),
+    sz = Math.sin(rz);
 
   return [
     [cz * cy, cz * sy * sx - sz * cx, cz * sy * cx + sz * sx],

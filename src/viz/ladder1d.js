@@ -48,8 +48,10 @@ export function renderLadder1D(canvas, data, { stripHalfWidth, slope }) {
   ctx.setLineDash([5, 5]);
   ctx.lineWidth = 1.1;
   ctx.beginPath();
-  ctx.moveTo(pA[0], pA[1]); ctx.lineTo(pB[0], pB[1]);
-  ctx.moveTo(pD[0], pD[1]); ctx.lineTo(pC[0], pC[1]);
+  ctx.moveTo(pA[0], pA[1]);
+  ctx.lineTo(pB[0], pB[1]);
+  ctx.moveTo(pD[0], pD[1]);
+  ctx.lineTo(pC[0], pC[1]);
   ctx.stroke();
   ctx.setLineDash([]);
 
@@ -59,7 +61,8 @@ export function renderLadder1D(canvas, data, { stripHalfWidth, slope }) {
   ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
   ctx.lineWidth = 1.8;
   ctx.beginPath();
-  ctx.moveTo(l0[0], l0[1]); ctx.lineTo(l1[0], l1[1]);
+  ctx.moveTo(l0[0], l0[1]);
+  ctx.lineTo(l1[0], l1[1]);
   ctx.stroke();
 
   // 2. Square lattice grid lines
@@ -68,10 +71,16 @@ export function renderLadder1D(canvas, data, { stripHalfWidth, slope }) {
   for (let i = -7; i <= 7; i++) {
     const [x0, y0] = toScreen(i, -7);
     const [x1, y1] = toScreen(i, 7);
-    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
     const [hx0, hy0] = toScreen(-7, i);
     const [hx1, hy1] = toScreen(7, i);
-    ctx.beginPath(); ctx.moveTo(hx0, hy0); ctx.lineTo(hx1, hy1); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(hx0, hy0);
+    ctx.lineTo(hx1, hy1);
+    ctx.stroke();
   }
 
   // 3. Projection drop-lines from accepted lattice points to the 1D line
@@ -106,7 +115,8 @@ export function renderLadder1D(canvas, data, { stripHalfWidth, slope }) {
   const stripY = topH + (height - topH) * 0.46;
   ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
   ctx.beginPath();
-  ctx.moveTo(0, topH); ctx.lineTo(width, topH);
+  ctx.moveTo(0, topH);
+  ctx.lineTo(width, topH);
   ctx.stroke();
 
   const barScale = Math.min(width * 0.062, 56);

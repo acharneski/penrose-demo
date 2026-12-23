@@ -21,13 +21,16 @@ function mulberry32(seed) {
 /**
  * Apply progressive observation degradation to a 2D point cloud.
  */
-export function degradePoints(points, {
-  mode = 'exact', // 'exact' | 'windowed' | 'quantized' | 'noisy'
-  quantStep = 0.22,
-  noiseAmp = 0.14,
-  dropoutRate = 0.32,
-  seed = 1337,
-}) {
+export function degradePoints(
+  points,
+  {
+    mode = 'exact', // 'exact' | 'windowed' | 'quantized' | 'noisy'
+    quantStep = 0.22,
+    noiseAmp = 0.14,
+    dropoutRate = 0.32,
+    seed = 1337,
+  }
+) {
   const rand = mulberry32(seed);
   const out = [];
 
@@ -109,7 +112,7 @@ export function computeDiffraction2D(points, { gridSize = 48, kMax = 12 } = {}) 
   }
 
   const meanBg = countNonCenter > 0 ? sumNonCenter / countNonCenter : 1e-6;
-  const peakScore = Math.min(1, (maxNonCenter / (meanBg + 1e-6)) / 22);
+  const peakScore = Math.min(1, maxNonCenter / (meanBg + 1e-6) / 22);
 
   return {
     gridSize,

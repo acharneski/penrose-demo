@@ -89,11 +89,7 @@ export function generateCutProject5D({
         const kStr = key5(nextN);
         if (visited.has(kStr)) continue;
         const proj = projectPoint5(M5, nextN, gamma);
-        if (
-          proj.r2 <= searchPhys &&
-          Math.abs(proj.z) <= searchZ &&
-          proj.rPerp <= searchWindow
-        ) {
+        if (proj.r2 <= searchPhys && Math.abs(proj.z) <= searchZ && proj.rPerp <= searchWindow) {
           visited.set(kStr, proj);
           queue.push(proj);
         }
@@ -141,16 +137,21 @@ export function generateCutProject5D({
   for (const pt of acceptedNodes) {
     for (let i = 0; i < dims; i++) {
       for (let j = i + 1; j < dims; j++) {
-        const nA = pt.n.slice(); nA[i] += 1;
-        const nB = pt.n.slice(); nB[j] += 1;
-        const nAB = nA.slice(); nAB[j] += 1;
+        const nA = pt.n.slice();
+        nA[i] += 1;
+        const nB = pt.n.slice();
+        nB[j] += 1;
+        const nAB = nA.slice();
+        nAB[j] += 1;
         const pA = acceptedMap.get(key5(nA));
         const pB = acceptedMap.get(key5(nB));
         const pAB = acceptedMap.get(key5(nAB));
         if (pA && pB && pAB) {
           // Cross product area in 2D to skip degenerate/zero-area faces
-          const ax = pA.x - pt.x, ay = pA.y - pt.y;
-          const bx = pB.x - pt.x, by = pB.y - pt.y;
+          const ax = pA.x - pt.x,
+            ay = pA.y - pt.y;
+          const bx = pB.x - pt.x,
+            by = pB.y - pt.y;
           const area = Math.abs(ax * by - ay * bx);
           if (area > 0.08) {
             quads2D.push({
@@ -250,9 +251,12 @@ export function generateExactPenroseRhombi({
           }
 
           const n0 = n.slice();
-          const n1 = n.slice(); n1[i] += 1;
-          const n2 = n1.slice(); n2[j] += 1;
-          const n3 = n.slice(); n3[j] += 1;
+          const n1 = n.slice();
+          n1[i] += 1;
+          const n2 = n1.slice();
+          n2[j] += 1;
+          const n3 = n.slice();
+          n3[j] += 1;
 
           // Check projected center before registering vertices in vertMap
           const p0 = projectPoint5(M5, n0, gamma);
