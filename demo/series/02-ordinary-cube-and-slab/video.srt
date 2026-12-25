@@ -1,24 +1,24 @@
 1
-00:00:02,636 --> 00:00:11,756
+00:00:02,640 --> 00:00:11,760
 Stage one begins on completely familiar ground: a three-dimensional cubic lattice Z cubed sliced by a glowing two-dimensional slab.
 
 2
-00:00:12,951 --> 00:00:21,271
+00:00:12,852 --> 00:00:21,172
 Drag directly on the 3D canvas to orbit the camera. Points inside the slab glow gold and drop cleanly onto the 2D plane.
 
 3
-00:00:22,412 --> 00:00:30,972
+00:00:22,266 --> 00:00:30,826
 Tilting the lattice around X and Y rotates the cube in ordinary three-dimensional space, shifting which periodic plane intersects the slab.
 
 4
-00:00:32,156 --> 00:00:40,236
+00:00:31,941 --> 00:00:40,021
 Thickening the cutting slab pulls more layers of Z cubed into the selection, while narrowing it isolates a single crisp slice.
 
 5
-00:00:41,372 --> 00:00:49,452
+00:00:41,074 --> 00:00:49,154
 Visual layer toggles let us hide or reveal the glowing slab and projected 2D tiles so we can inspect the raw lattice geometry.
 
 6
-00:00:50,568 --> 00:00:58,888
+00:00:50,226 --> 00:00:58,546
 No matter how we rotate a 3D cube, every slice stays periodic. Next, we unlock the fourth and fifth dimensions.
 

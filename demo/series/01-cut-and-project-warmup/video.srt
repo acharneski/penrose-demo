@@ -1,24 +1,24 @@
 1
-00:00:02,788 --> 00:00:11,348
+00:00:02,752 --> 00:00:11,312
 Penrose tilings look mysterious, yet they come from slicing a regular grid at an irrational angle. Let's start in two dimensions.
 
 2
-00:00:11,809 --> 00:00:20,369
+00:00:11,772 --> 00:00:20,332
 In Stage zero, a narrow strip sweeps across the square integer lattice Z squared and projects nearby points onto a one-dimensional line.
 
 3
-00:00:21,584 --> 00:00:29,184
+00:00:21,369 --> 00:00:28,969
 Switch to the rational slope one half. The projected intervals repeat periodically, producing a simple crystal pattern.
 
 4
-00:00:30,237 --> 00:00:39,757
+00:00:30,004 --> 00:00:39,524
 Now switch to the golden slope, one over phi. Suddenly the Long and Short tiles form an aperiodic Fibonacci sequence—with zero randomness.
 
 5
-00:00:40,840 --> 00:00:49,240
+00:00:40,564 --> 00:00:48,964
 Widening or narrowing the strip half-width changes how many lattice points qualify for projection, tuning the density of the one-dimensional chain.
 
 6
-00:00:50,279 --> 00:00:58,199
+00:00:49,935 --> 00:00:57,855
 With cut-and-project clear in two dimensions, we step forward to Stage one—an ordinary three-dimensional cube sliced by a plane.
 
