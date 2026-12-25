@@ -17,6 +17,7 @@ export { demoClick, demoSelect, demoType, installDemoCursor };
 
 const PROJECT_NAME = "penrose-demo";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
+const MATH_ROOT = path.resolve(REPO_ROOT, "..", "..");
 export const DEMO_ROOT = path.join(REPO_ROOT, "demo");
 export const SERIES_DIR = path.join(DEMO_ROOT, "series");
 
@@ -51,10 +52,13 @@ async function startStaticAppServer(): Promise<StaticServer> {
   const server: Server = createServer((req, res) => {
     const rawUrl = req.url ?? "/";
     const pathname = decodeURIComponent(rawUrl.split("?")[0] ?? "/");
-    const rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-    let filePath = path.resolve(REPO_ROOT, rel);
+    const rel =
+      pathname === "/"
+        ? "experiments/penrose-demo/index.html"
+        : pathname.replace(/^\/+/, "");
+    let filePath = path.resolve(MATH_ROOT, rel);
 
-    if (!filePath.startsWith(REPO_ROOT)) {
+    if (!filePath.startsWith(MATH_ROOT)) {
       res.writeHead(403);
       res.end("Forbidden");
       return;
@@ -86,7 +90,7 @@ async function startStaticAppServer(): Promise<StaticServer> {
   });
 
   const addr = server.address() as AddressInfo;
-  const url = `http://127.0.0.1:${addr.port}/`;
+  const url = `http://127.0.0.1:${addr.port}/experiments/penrose-demo/index.html`;
 
   return {
     url,
@@ -110,7 +114,195 @@ export async function waitForRender(page: Page): Promise<void> {
 }
 
 /**
- * Click a stage pill in the top stepper (`0` through `5`).
+ * Wait for the revamped Math experiment shell and Penrose stage to finish booting.
+ */
+export async function waitForAppReady(page: Page): Promise<void> {
+  await page.locator("#stage").waitFor({ state: "visible" });
+  await page.locator("#stage-badge").waitFor({ state: "visible" });
+  await page.locator("#btn-settings").waitFor({ state: "visible" });
+  await waitForRender(page);
+}
+
+/**
+ * Read the floating HUD telemetry badge and stage label.
+ */
+export async function readHudTelemetry(
+  page: Page,
+): Promise<{ badge: string; stage: string }> {
+  const badge = (await page.locator("#stage-badge").textContent())?.trim() ?? "";
+  const stage =
+    (await page.locator("#telemetry-stage").textContent())?.trim() ?? "";
+  return { badge, stage };
+}
+
+export type SettingsTabId = "tab-sim" | "tab-vis" | "tab-analysis" | "tab-about";
+
+/**
+ * Open the centralized `.exp-settings-popup` dialog if it is currently closed.
+ * Optionally dock it to the right split pane so canvases remain unobstructed.
+ */
+export async function openSettings(
+  page: Page,
+  paced: boolean,
+  options: { dock?: boolean; pauseAfterMs?: number } = {},
+): Promise<void> {
+  const { dock = false, pauseAfterMs = 240 } = options;
+  const popup = page.locator("#settings-popup");
+  if (await popup.isHidden()) {
+    await demoClick(page, page.locator("#btn-settings"), paced, pauseAfterMs);
+    await popup.waitFor({ state: "visible" });
+  }
+  if (dock) {
+    await dockSettings(page, true, paced, pauseAfterMs);
+  }
+}
+
+/**
+ * Close the centralized `.exp-settings-popup` dialog for clean full-viewport shots.
+ */
+export async function closeSettings(
+  page: Page,
+  paced: boolean,
+  pauseAfterMs = 240,
+): Promise<void> {
+  const popup = page.locator("#settings-popup");
+  if (await popup.isVisible()) {
+    await demoClick(
+      page,
+      page.locator("#btn-close-settings"),
+      paced,
+      pauseAfterMs,
+    );
+    await popup.waitFor({ state: "hidden" });
+    await waitForRender(page);
+  }
+}
+
+/**
+ * Dock (`docked = true`) or undock (`docked = false`) the Settings panel.
+ */
+export async function dockSettings(
+  page: Page,
+  docked: boolean,
+  paced: boolean,
+  pauseAfterMs = 240,
+): Promise<void> {
+  if (docked) {
+    await openSettings(page, paced, { dock: false, pauseAfterMs: 160 });
+  }
+  const currentDock = await page.locator("#app").getAttribute("data-dock");
+  const isDocked = currentDock === "right" || currentDock === "left";
+  if (isDocked !== docked) {
+    await demoClick(page, page.locator("#btn-dock"), paced, pauseAfterMs);
+    await waitForRender(page);
+  }
+}
+
+/**
+ * Switch to a tab inside `.exp-settings-popup` (`tab-sim`, `tab-vis`, `tab-analysis`, `tab-about`).
+ */
+export async function selectSettingsTab(
+  page: Page,
+  tabId: SettingsTabId,
+  paced: boolean,
+  options: { dock?: boolean; pauseAfterMs?: number } = {},
+): Promise<void> {
+  const { dock = false, pauseAfterMs = 220 } = options;
+  await openSettings(page, paced, { dock, pauseAfterMs: 180 });
+  const tab = page.locator(`#${tabId}`);
+  const selected = await tab.getAttribute("aria-selected");
+  if (selected !== "true") {
+    await demoClick(page, tab, paced, pauseAfterMs);
+    await waitForRender(page);
+  }
+}
+
+/**
+ * Expand a collapsible `<details class="exp-section">` if it is currently collapsed.
+ */
+export async function expandSection(
+  page: Page,
+  sectionSelector: string,
+  paced: boolean,
+  pauseAfterMs = 200,
+): Promise<void> {
+  const details = page.locator(sectionSelector).first();
+  const isOpen = await details.evaluate((el) => (el as HTMLDetailsElement).open);
+  if (!isOpen) {
+    await demoClick(
+      page,
+      details.locator(":scope > summary.exp-section-summary"),
+      paced,
+      pauseAfterMs,
+    );
+  }
+}
+
+/**
+ * Ensure a control (inside or outside `.exp-settings-popup`) is visible and
+ * interactable by opening Settings (docked by default), switching to its
+ * containing `[role="tabpanel"]`, expanding any collapsed `<details.exp-section>`
+ * ancestors, and scrolling the control into view.
+ */
+export async function ensureControlVisible(
+  page: Page,
+  selector: string,
+  paced: boolean,
+  options: { dock?: boolean } = {},
+): Promise<void> {
+  const { dock = true } = options;
+  const info = await page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return null;
+    const inPopup = Boolean(el.closest("#settings-popup"));
+    const panel = el.closest('[role="tabpanel"]');
+    const tabId = panel?.getAttribute("aria-labelledby") ?? null;
+    const closedSectionIds: string[] = [];
+    let cur: Element | null = el;
+    while (cur) {
+      if (
+        cur.tagName === "DETAILS" &&
+        cur.classList.contains("exp-section") &&
+        !(cur as HTMLDetailsElement).open
+      ) {
+        const sid = cur.getAttribute("data-section-id");
+        if (sid) closedSectionIds.push(sid);
+      }
+      cur = cur.parentElement;
+    }
+    return { inPopup, tabId, closedSectionIds };
+  }, selector);
+
+  if (!info) {
+    throw new Error(`Control not found in DOM: ${selector}`);
+  }
+
+  if (info.inPopup) {
+    await openSettings(page, paced, { dock, pauseAfterMs: 180 });
+    if (info.tabId) {
+      await selectSettingsTab(
+        page,
+        info.tabId as SettingsTabId,
+        paced,
+        { dock: false, pauseAfterMs: 180 },
+      );
+    }
+    for (const sid of info.closedSectionIds.reverse()) {
+      await expandSection(
+        page,
+        `details.exp-section[data-section-id="${sid}"]`,
+        paced,
+        180,
+      );
+    }
+  }
+
+  const target = page.locator(selector).first();
+  await target.scrollIntoViewIfNeeded();
+}
+
+/**
+ * Click a stage pill in the Dimensional Ladder stepper (`0` through `5`).
  */
 export async function goToStage(
   page: Page,
@@ -118,7 +310,9 @@ export async function goToStage(
   paced: boolean,
   pauseAfterMs = 400,
 ): Promise<void> {
-  const pill = page.locator(`#stage-stepper .step-pill[data-stage="${stageId}"]`);
+  const selector = `#stage-stepper .step-pill[data-stage="${stageId}"]`;
+  await ensureControlVisible(page, selector, paced, { dock: true });
+  const pill = page.locator(selector);
   await demoClick(page, pill, paced, pauseAfterMs);
   await waitForRender(page);
 }
@@ -135,6 +329,7 @@ export async function demoSweepSlider(
   options: { steps?: number; durationMs?: number; pauseAfterMs?: number } = {},
 ): Promise<void> {
   const { steps = 20, durationMs = 700, pauseAfterMs = 250 } = options;
+  await ensureControlVisible(page, selector, paced, { dock: true });
   const slider = page.locator(selector);
   await slider.scrollIntoViewIfNeeded();
 
@@ -205,6 +400,7 @@ export async function demoSetCheckbox(
   paced: boolean,
   pauseAfterMs = 250,
 ): Promise<void> {
+  await ensureControlVisible(page, selector, paced, { dock: true });
   const input = page.locator(selector);
   const current = await input.isChecked();
   if (current !== checked) {

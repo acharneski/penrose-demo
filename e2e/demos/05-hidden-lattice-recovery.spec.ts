@@ -4,11 +4,14 @@ import {
   demoSelect,
   demoSetCheckbox,
   demoSweepSlider,
+  ensureControlVisible,
   goToStage,
   installDemoCursor,
+  selectSettingsTab,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForRender,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
@@ -76,8 +79,9 @@ test("Episode 5: Hidden lattice recovery and diffraction degradation", async ({
   });
 
   await page.goto(appUrl);
-  await expect(page.locator("#stage-stepper")).toBeVisible();
+  await waitForAppReady(page);
   await goToStage(page, 5, paced, 500);
+  await selectSettingsTab(page, "tab-analysis", paced, { dock: true, pauseAfterMs: 240 });
   await expect(page.locator("#stage-badge")).toHaveText("Inverse");
   await expect(page.locator("#ctrl-recovery")).toBeVisible();
   await expect(page.locator("#secret-readout")).toContainText("(?, ?)");
@@ -132,12 +136,13 @@ test("Episode 5: Hidden lattice recovery and diffraction degradation", async ({
   );
 
   await narrator.speakDuring(page, NARRATION.reveal, async () => {
+    await ensureControlVisible(page, "#select-degrade", paced, { dock: true });
     await demoSelect(page, page.locator("#select-degrade"), "exact", paced, 300);
     await demoClick(page, page.locator("#btn-reveal-veil"), paced, 450);
+    await expect(page.locator("#secret-readout")).toContainText("Revealed:");
     await demoSetCheckbox(page, "#chk-free-explore", true, paced, 400);
     await waitForRender(page);
   });
-  await expect(page.locator("#secret-readout")).toContainText("Revealed:");
   await expect(page.locator("#ctrl-extra-dims")).toBeVisible();
   await demo.capture(
     page,

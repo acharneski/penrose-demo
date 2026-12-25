@@ -1,13 +1,16 @@
 import { expect, test } from "@playwright/test";
 import {
+  closeSettings,
   demoClick,
   demoSetCheckbox,
   demoSweepSlider,
+  ensureControlVisible,
   goToStage,
   installDemoCursor,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForRender,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
@@ -77,8 +80,8 @@ test("Episode 3: Impossible 4D/5D rotations into exact Penrose tiling", async ({
   });
 
   await page.goto(appUrl);
+  await waitForAppReady(page);
   await expect(page.locator("#view-split")).toBeVisible();
-  await waitForRender(page);
 
   await narrator.say(page, NARRATION.intro);
 
@@ -113,6 +116,7 @@ test("Episode 3: Impossible 4D/5D rotations into exact Penrose tiling", async ({
   );
 
   await narrator.speakDuring(page, NARRATION.glide, async () => {
+    await ensureControlVisible(page, "#btn-glide-penrose", paced, { dock: true });
     await demoClick(page, page.locator("#btn-glide-penrose"), paced, 400);
     await page.waitForFunction(
       () =>
@@ -163,6 +167,8 @@ test("Episode 3: Impossible 4D/5D rotations into exact Penrose tiling", async ({
     { fullPage: false },
   );
 
-  await narrator.say(page, NARRATION.closing);
+  await narrator.speakDuring(page, NARRATION.closing, async () => {
+    await closeSettings(page, paced, 250);
+  });
   await showOutroSplash(page, narrator);
 });

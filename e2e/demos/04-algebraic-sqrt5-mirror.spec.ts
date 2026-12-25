@@ -1,12 +1,14 @@
 import { expect, test } from "@playwright/test";
 import {
-  demoClick,
+  closeSettings,
   demoPointCanvas2D,
   goToStage,
   installDemoCursor,
+  selectSettingsTab,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForRender,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
@@ -72,8 +74,9 @@ test("Episode 4: Q(sqrt(5)) Galois conjugate algebraic mirror", async ({
   });
 
   await page.goto(appUrl);
-  await expect(page.locator("#stage-stepper")).toBeVisible();
+  await waitForAppReady(page);
   await goToStage(page, 4, paced, 500);
+  await selectSettingsTab(page, "tab-analysis", paced, { dock: true, pauseAfterMs: 240 });
   await expect(page.locator("#stage-badge")).toHaveText("ℚ(√5)");
   await expect(page.locator("#algebra-inspector")).toBeVisible();
 
@@ -136,6 +139,8 @@ test("Episode 4: Q(sqrt(5)) Galois conjugate algebraic mirror", async ({
     { fullPage: false },
   );
 
-  await narrator.say(page, NARRATION.closing);
+  await narrator.speakDuring(page, NARRATION.closing, async () => {
+    await closeSettings(page, paced, 250);
+  });
   await showOutroSplash(page, narrator);
 });

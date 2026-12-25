@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:03.892 --> 00:00:12.212
+00:00:08.627 --> 00:00:16.947
 In Stage five, we invert the puzzle. The 3D parent lattice is veiled and its hidden five-dimensional angles are concealed.
 
 2
-00:00:12.826 --> 00:00:22.186
+00:00:18.032 --> 00:00:27.392
 With an exact 2D observation, the diffraction spectrum glows with razor-sharp ten-fold Bragg peaks, immediately betraying hidden integer order.
 
 3
-00:00:22.643 --> 00:00:31.283
+00:00:27.856 --> 00:00:36.496
 Switch to a tight windowed cut. Fewer points remain, yet the Bragg peaks and pair-angle histogram still preserve crisp rotational symmetry.
 
 4
-00:00:31.893 --> 00:00:41.093
+00:00:37.659 --> 00:00:46.859
 Now quantize the observed points onto a coarse grid and widen the step size. Grid artifacts begin competing with the true quasiperiodic peaks.
 
 5
-00:00:41.715 --> 00:00:51.475
+00:00:47.901 --> 00:00:57.661
 Add noise jitter and partial dropout. As jitter increases, high-frequency Bragg peaks wash out, showing where hidden regularity becomes hard to recover.
 
 6
-00:00:52.098 --> 00:01:01.778
+00:00:58.806 --> 00:01:08.486
 Click Reveal Hidden Lattice to lift the veil and confirm the secret orientation, then unlock Free Explore to experiment across every control at once.
 

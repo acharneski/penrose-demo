@@ -1,12 +1,15 @@
 import { expect, test } from "@playwright/test";
 import {
+  closeSettings,
   demoClick,
   demoSweepSlider,
+  ensureControlVisible,
   goToStage,
   installDemoCursor,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForRender,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
@@ -72,8 +75,7 @@ test("Episode 1: 1D cut-and-project warmup from Z²", async ({ page }) => {
   });
 
   await page.goto(appUrl);
-  await expect(page.locator("#stage-stepper")).toBeVisible();
-  await waitForRender(page);
+  await waitForAppReady(page);
 
   await narrator.say(page, NARRATION.intro);
 
@@ -90,6 +92,7 @@ test("Episode 1: 1D cut-and-project warmup from Z²", async ({ page }) => {
   );
 
   await narrator.speakDuring(page, NARRATION.rational, async () => {
+    await ensureControlVisible(page, "#btn-slope-rational", paced, { dock: true });
     await demoClick(page, page.locator("#btn-slope-rational"), paced, 500);
     await waitForRender(page);
   });
@@ -102,6 +105,7 @@ test("Episode 1: 1D cut-and-project warmup from Z²", async ({ page }) => {
   );
 
   await narrator.speakDuring(page, NARRATION.golden, async () => {
+    await ensureControlVisible(page, "#btn-slope-golden", paced, { dock: true });
     await demoClick(page, page.locator("#btn-slope-golden"), paced, 500);
     await waitForRender(page);
   });
@@ -135,6 +139,7 @@ test("Episode 1: 1D cut-and-project warmup from Z²", async ({ page }) => {
   );
 
   await narrator.speakDuring(page, NARRATION.bridge, async () => {
+    await closeSettings(page, paced, 240);
     await demoClick(page, page.locator("#btn-next-stage"), paced, 500);
     await waitForRender(page);
   });

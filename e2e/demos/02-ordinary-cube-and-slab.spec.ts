@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import {
+  closeSettings,
   demoOrbit3D,
   demoSetCheckbox,
   demoSweepSlider,
@@ -7,7 +8,7 @@ import {
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
-  waitForRender,
+  waitForAppReady,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
 
@@ -72,9 +73,9 @@ test("Episode 2: Ordinary 3D cubic lattice and cutting slab", async ({ page }) =
   });
 
   await page.goto(appUrl);
+  await waitForAppReady(page);
   await expect(page.locator("#view-split")).toBeVisible();
   await expect(page.locator("#stage-badge")).toHaveText("2D ← 3D");
-  await waitForRender(page);
 
   await narrator.say(page, NARRATION.intro);
   await demo.capture(
@@ -142,6 +143,8 @@ test("Episode 2: Ordinary 3D cubic lattice and cutting slab", async ({ page }) =
     { fullPage: false },
   );
 
-  await narrator.say(page, NARRATION.closing);
+  await narrator.speakDuring(page, NARRATION.closing, async () => {
+    await closeSettings(page, paced, 250);
+  });
   await showOutroSplash(page, narrator);
 });
