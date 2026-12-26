@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "slug": "05-hidden-lattice-recovery",
+  "title": "Episode 5 — Recovering the Hidden Lattice",
+  "projectName": "penrose-demo",
+  "generatedAt": "2026-12-26T19:30:13.535Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 73.04,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 5: Hidden lattice recovery and diffraction degradation",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "In Stage five, we invert the puzzle. The 3D parent lattice is veiled and its hidden five-dimensional angles are concealed."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Stage 5: Veiled 3D parent lattice with exact 2D point cloud and sharp 2D diffraction Bragg peaks.",
+          "imageRelPath": "screenshots/01-01-stage5-veiled-exact.webp",
+          "alt": "Stage 5: Veiled 3D parent lattice with exact 2D point cloud and sharp 2D diffraction Bragg peaks.",
+          "config": {
+            "label": "Stage 5: Veiled 3D parent lattice with exact 2D point cloud and sharp 2D diffraction Bragg peaks.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=5&t4=1&t5=1&slab=0.65&win=1.1&extra=1&srhomb=0&sland=0&wmode=spectrum&veil=1",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=5&t4=1&t5=1&slab=0.65&win=1.1&extra=1&srhomb=0&sland=0&wmode=spectrum&veil=1",
+            "paramsDiff": {
+              "stage": 5,
+              "theta4": 1,
+              "theta5": 1,
+              "slabHalfThickness": 0.65,
+              "windowRadius": 1.1,
+              "includeExtraDims": true,
+              "showRhombi": false,
+              "showLandmarks": false,
+              "windowMode": "spectrum",
+              "veiled": true
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 5,
+                "theta4": 1,
+                "theta5": 1,
+                "slabHalfThickness": 0.65,
+                "windowRadius": 1.1,
+                "includeExtraDims": true,
+                "showRhombi": false,
+                "showLandmarks": false,
+                "windowMode": "spectrum",
+                "veiled": true
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "With an exact 2D observation, the diffraction spectrum glows with razor-sharp ten-fold Bragg peaks, immediately betraying hidden integer order."
+        },
+        {
+          "kind": "narration",
+          "text": "Switch to a tight windowed cut. Fewer points remain, yet the Bragg peaks and pair-angle histogram still preserve crisp rotational symmetry."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Tight windowed cut preserves rotational symmetry in the diffraction spectrum and pair-angle histogram.",
+          "imageRelPath": "screenshots/02-02-degrade-windowed.webp",
+          "alt": "Tight windowed cut preserves rotational symmetry in the diffraction spectrum and pair-angle histogram.",
+          "config": {
+            "label": "Tight windowed cut preserves rotational symmetry in the diffraction spectrum and pair-angle histogram.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=5&t4=1&t5=1&slab=0.65&win=1.1&extra=1&srhomb=0&sland=0&wmode=spectrum&veil=1&deg=windowed",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=5&t4=1&t5=1&slab=0.65&win=1.1&extra=1&srhomb=0&sland=0&wmode=spectrum&veil=1&deg=windowed",
+            "paramsDiff": {
+              "stage": 5,
+              "theta4": 1,
+              "theta5": 1,
+              "slabHalfThickness": 0.65,
+              "windowRadius": 1.1,
+              "includeExtraDims": true,
+              "showRhombi": false,
+              "showLandmarks": false,
+              "windowMode": "spectrum",
+              "veiled": true,
+              "degradeMode": "windowed"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 5,
+                "theta4": 1,
+                "theta5": 1,
+                "slabHalfThickness": 0.65,
+                "windowRadius": 1.1,
+                "includeExtraDims": true,
+                "showRhombi": false,
+                "showLandmarks": false,
+                "windowMode": "spectrum",
+                "veiled": true,
+                "degradeMode": "windowed"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Now quantize the observed points onto a coarse grid and widen the step size. Grid artifacts begin competing with the true quasiperiodic peaks."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Quantized grid observation with Δ = 0.42 introduces grid artifacts into S(k).",
+          "imageRelPath": "screenshots/03-03-degrade-quantized.webp",
+          "alt": "Quantized grid observation with Δ = 0.42 introduces grid artifacts into S(k).",
+          "config": {
+            "label": "Quantized grid observation with Δ = 0.42 introduces grid artifacts into S(k).",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=5&t4=1&t5=1&slab=0.65&win=1.1&extra=1&srhomb=0&sland=0&wmode=spectrum&veil=1&deg=quantized&quant=0.42",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=5&t4=1&t5=1&slab=0.65&win=1.1&extra=1&srhomb=0&sland=0&wmode=spectrum&veil=1&deg=quantized&quant=0.42",
+            "paramsDiff": {
+              "stage": 5,
+              "theta4": 1,
+              "theta5": 1,
+              "slabHalfThickness": 0.65,
+              "windowRadius": 1.1,
+              "includeExtraDims": true,
+              "showRhombi": false,
+              "showLandmarks": false,
+              "windowMode": "spectrum",
+              "veiled": true,
+              "degradeMode": "quantized",
+              "quantStep": 0.42
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 5,
+                "theta4": 1,
+                "theta5": 1,
+                "slabHalfThickness": 0.65,
+                "windowRadius": 1.1,
+                "includeExtraDims": true,
+                "showRhombi": false,
+                "showLandmarks": false,
+                "windowMode": "spectrum",
+                "veiled": true,
+                "degradeMode": "quantized",
+                "quantStep": 0.42
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Add noise jitter and partial dropout. As jitter increases, high-frequency Bragg peaks wash out, showing where hidden regularity becomes hard to recover."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Noisy observation with partial dropout washes out high-frequency Bragg peaks.",
+          "imageRelPath": "screenshots/04-04-degrade-noisy.webp",
+          "alt": "Noisy observation with partial dropout washes out high-frequency Bragg peaks.",
+          "config": {
+            "label": "Noisy observation with partial dropout washes out high-frequency Bragg peaks.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=5&t4=1&t5=1&slab=0.65&win=1.1&extra=1&srhomb=0&sland=0&wmode=spectrum&veil=1&deg=noisy&quant=0.42&noise=0.32",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=5&t4=1&t5=1&slab=0.65&win=1.1&extra=1&srhomb=0&sland=0&wmode=spectrum&veil=1&deg=noisy&quant=0.42&noise=0.32",
+            "paramsDiff": {
+              "stage": 5,
+              "theta4": 1,
+              "theta5": 1,
+              "slabHalfThickness": 0.65,
+              "windowRadius": 1.1,
+              "includeExtraDims": true,
+              "showRhombi": false,
+              "showLandmarks": false,
+              "windowMode": "spectrum",
+              "veiled": true,
+              "degradeMode": "noisy",
+              "quantStep": 0.42,
+              "noiseAmp": 0.32
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 5,
+                "theta4": 1,
+                "theta5": 1,
+                "slabHalfThickness": 0.65,
+                "windowRadius": 1.1,
+                "includeExtraDims": true,
+                "showRhombi": false,
+                "showLandmarks": false,
+                "windowMode": "spectrum",
+                "veiled": true,
+                "degradeMode": "noisy",
+                "quantStep": 0.42,
+                "noiseAmp": 0.32
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Click Reveal Hidden Lattice to lift the veil and confirm the secret orientation, then unlock Free Explore to experiment across every control at once."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Hidden 3D parent lattice revealed at (θ₄, θ₅) = (1.00, 1.00) with Free Explore unlocked.",
+          "imageRelPath": "screenshots/05-05-revealed-and-free-explore.webp",
+          "alt": "Hidden 3D parent lattice revealed at (θ₄, θ₅) = (1.00, 1.00) with Free Explore unlocked.",
+          "config": {
+            "label": "Hidden 3D parent lattice revealed at (θ₄, θ₅) = (1.00, 1.00) with Free Explore unlocked.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=5&free=1&t4=1&t5=1&slab=0.65&win=1.1&extra=1&srhomb=0&sland=0&wmode=spectrum&quant=0.42&noise=0.32",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=5&free=1&t4=1&t5=1&slab=0.65&win=1.1&extra=1&srhomb=0&sland=0&wmode=spectrum&quant=0.42&noise=0.32",
+            "paramsDiff": {
+              "stage": 5,
+              "freeExplore": true,
+              "theta4": 1,
+              "theta5": 1,
+              "slabHalfThickness": 0.65,
+              "windowRadius": 1.1,
+              "includeExtraDims": true,
+              "showRhombi": false,
+              "showLandmarks": false,
+              "windowMode": "spectrum",
+              "quantStep": 0.42,
+              "noiseAmp": 0.32
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 5,
+                "freeExplore": true,
+                "theta4": 1,
+                "theta5": 1,
+                "slabHalfThickness": 0.65,
+                "windowRadius": 1.1,
+                "includeExtraDims": true,
+                "showRhombi": false,
+                "showLandmarks": false,
+                "windowMode": "spectrum",
+                "quantStep": 0.42,
+                "noiseAmp": 0.32
+              }
+            }
+          }
+        }
+      ],
+      "durationMs": 7598
+    }
+  ]
+}

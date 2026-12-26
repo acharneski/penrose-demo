@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-cut-and-project-warmup",
+  "title": "Episode 1 — 1D Cut-and-Project Warmup",
+  "projectName": "penrose-demo",
+  "generatedAt": "2026-12-26T19:29:44.034Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 63.24,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 1: 1D cut-and-project warmup from Z²",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Penrose tilings look mysterious, yet they come from slicing a regular grid at an irrational angle. Let's start in two dimensions."
+        },
+        {
+          "kind": "narration",
+          "text": "In Stage zero, a narrow strip sweeps across the square integer lattice Z squared and projects nearby points onto a one-dimensional line."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Stage 0: 2D square lattice Z² cut-and-projected onto a 1D line at golden slope 1/φ.",
+          "imageRelPath": "screenshots/01-01-stage0-golden-initial.webp",
+          "alt": "Stage 0: 2D square lattice Z² cut-and-projected onto a 1D line at golden slope 1/φ.",
+          "config": {
+            "label": "Stage 0: 2D square lattice Z² cut-and-projected onto a 1D line at golden slope 1/φ.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=0",
+            "paramsDiff": {
+              "stage": 0
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 0
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Switch to the rational slope one half. The projected intervals repeat periodically, producing a simple crystal pattern."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Rational slope m = 0.5000 produces a strictly periodic repeating sequence.",
+          "imageRelPath": "screenshots/02-02-rational-slope.webp",
+          "alt": "Rational slope m = 0.5000 produces a strictly periodic repeating sequence.",
+          "config": {
+            "label": "Rational slope m = 0.5000 produces a strictly periodic repeating sequence.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=0&m=0.5",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=0&m=0.5",
+            "paramsDiff": {
+              "stage": 0,
+              "slope1D": 0.5
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 0,
+                "slope1D": 0.5
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Now switch to the golden slope, one over phi. Suddenly the Long and Short tiles form an aperiodic Fibonacci sequence—with zero randomness."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Golden slope m = 1/φ ≈ 0.6180 generates an aperiodic Fibonacci sequence of Long and Short tiles.",
+          "imageRelPath": "screenshots/03-03-golden-fibonacci.webp",
+          "alt": "Golden slope m = 1/φ ≈ 0.6180 generates an aperiodic Fibonacci sequence of Long and Short tiles.",
+          "config": {
+            "label": "Golden slope m = 1/φ ≈ 0.6180 generates an aperiodic Fibonacci sequence of Long and Short tiles.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=0",
+            "paramsDiff": {
+              "stage": 0
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 0
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Widening or narrowing the strip half-width changes how many lattice points qualify for projection, tuning the density of the one-dimensional chain."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Adjusting the strip half-width controls which lattice points enter the 1D projection.",
+          "imageRelPath": "screenshots/04-04-strip-width-tuned.webp",
+          "alt": "Adjusting the strip half-width controls which lattice points enter the 1D projection.",
+          "config": {
+            "label": "Adjusting the strip half-width controls which lattice points enter the 1D projection.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=0",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=0",
+            "paramsDiff": {
+              "stage": 0
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 0
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "With cut-and-project clear in two dimensions, we step forward to Stage one—an ordinary three-dimensional cube sliced by a plane."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Stepping forward to Stage 1: the familiar 3D cubic lattice Z³ and its 2D cutting slab.",
+          "imageRelPath": "screenshots/05-05-bridge-to-stage1.webp",
+          "alt": "Stepping forward to Stage 1: the familiar 3D cubic lattice Z³ and its 2D cutting slab.",
+          "config": {
+            "label": "Stepping forward to Stage 1: the familiar 3D cubic lattice Z³ and its 2D cutting slab.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {}
+            }
+          }
+        }
+      ],
+      "durationMs": 5944
+    }
+  ]
+}

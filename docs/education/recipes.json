@@ -1,0 +1,193 @@
+{
+  "$schema": "cognotik-math-recipes/v1",
+  "experiment": "penrose-demo",
+  "recipes": [
+    {
+      "id": "R1-golden-1d-fibonacci",
+      "phenomenonId": "P1",
+      "title": "1D Golden-Slope Fibonacci Cut-and-Project",
+      "regime": "aperiodic-1d-sturmian",
+      "preset": "ladder",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "name": "1D Golden-Slope Fibonacci Cut-and-Project",
+        "preset": "ladder",
+        "params": {
+          "stage": 0,
+          "slope1D": 0.618,
+          "strip1D": 0.69
+        }
+      },
+      "launchFlags": { "autoplay": false },
+      "url": "../../index.html?preset=ladder#st=0&m=0.618&s1d=0.69",
+      "metrics": {
+        "acceptedCount": 24,
+        "lengthRatio": 1.6181
+      },
+      "summary": "Slicing Z^2 with a strip of golden slope m = 1/phi = 0.6180 produces 24 projected points with an aperiodic L/S interval ratio of 1.6181."
+    },
+    {
+      "id": "R2-ordinary-cube-ghosts",
+      "phenomenonId": "P2",
+      "title": "Ordinary 3D Cube with Hidden Ghost Axes",
+      "regime": "periodic-3d-cubic",
+      "preset": "cube",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "name": "Ordinary 3D Cube with Hidden Ghost Axes",
+        "preset": "cube",
+        "params": {
+          "stage": 1,
+          "theta4": 0,
+          "theta5": 0,
+          "slabHalfThickness": 0.55,
+          "includeExtraDims": false,
+          "usePenroseRhombi": false
+        }
+      },
+      "launchFlags": { "autoplay": false },
+      "url": "../../index.html?preset=cube#st=1&t4=0&t5=0&slab=0.55",
+      "metrics": {
+        "ghostE4Len3D": 0,
+        "ghostE5Len3D": 0,
+        "accepted2D": 33,
+        "anglePeakCount": 2
+      },
+      "summary": "At (theta4, theta5) = (0, 0), axes e4 and e5 have zero 3D shadow length and the 2D slab slice is a periodic square grid with 2 orthogonal angular peaks."
+    },
+    {
+      "id": "R3-so5-partial-inclination",
+      "phenomenonId": "P3",
+      "title": "SO(5) Partial Inclination (Ghost Axes Emerge)",
+      "regime": "intermediate-5d-projection",
+      "preset": "rotations",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "name": "SO(5) Partial Inclination",
+        "preset": "rotations",
+        "params": {
+          "stage": 2,
+          "theta4": 0.65,
+          "theta5": 0.25,
+          "slabHalfThickness": 0.55,
+          "windowRadius": 1.05,
+          "includeExtraDims": true,
+          "usePenroseRhombi": false
+        }
+      },
+      "launchFlags": { "autoplay": true },
+      "url": "../../index.html?preset=rotations&autoplay=1#st=2&t4=0.65&t5=0.25&slab=0.55&win=1.05",
+      "metrics": {
+        "orthoErr": 4.441e-16,
+        "ghostE4Len3D": 0.3995,
+        "ghostE5Len3D": 0.3856,
+        "accepted2D": 115
+      },
+      "summary": "Rotating through SO(5) to (0.65, 0.25) preserves M^T M = I_5 to 4.4e-16 while pulling e4 and e5 into 3D (lengths 0.400 and 0.386) and lifting the slice to 115 vertices."
+    },
+    {
+      "id": "R4-exact-p3-penrose",
+      "phenomenonId": "P4",
+      "title": "Exact P3 Penrose Rhomb Tiling (5-Fold Symmetry)",
+      "regime": "quasicrystal-5fold-p3",
+      "preset": "penrose",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "name": "Exact P3 Penrose Rhomb Tiling",
+        "preset": "penrose",
+        "params": {
+          "stage": 3,
+          "theta4": 1,
+          "theta5": 1,
+          "includeExtraDims": true,
+          "usePenroseRhombi": true
+        }
+      },
+      "launchFlags": { "autoplay": false },
+      "url": "../../index.html?preset=penrose#st=3&t4=1&t5=1&p3=1",
+      "metrics": {
+        "ghostE4Len3D": 0.7746,
+        "ghostE5Len3D": 0.7746,
+        "accepted2D": 235,
+        "thickRhombi": 123,
+        "thinRhombi": 80,
+        "thickThinRatio": 1.5375,
+        "braggClarity": 1,
+        "anglePeakCount": 10
+      },
+      "summary": "At (1, 1), all five Z^5 basis vectors project symmetrically (len3D = sqrt(3/5) = 0.7746), yielding 123 thick and 80 thin rhombi (ratio 1.538) with 100% Bragg clarity."
+    },
+    {
+      "id": "R5-galois-sqrt5-mirror",
+      "phenomenonId": "P5",
+      "title": "Algebraic Q(sqrt(5)) Galois Mirror",
+      "regime": "galois-conjugate-window",
+      "preset": "galois",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "name": "Algebraic Q(sqrt(5)) Galois Mirror",
+        "preset": "galois",
+        "params": {
+          "stage": 4,
+          "theta4": 1,
+          "theta5": 1,
+          "includeExtraDims": true,
+          "usePenroseRhombi": true,
+          "windowMode": "galois"
+        }
+      },
+      "launchFlags": { "autoplay": false },
+      "url": "../../index.html?preset=galois#st=4&t4=1&t5=1&wmode=galois",
+      "metrics": {
+        "maxGaloisResidual": 8.882e-16,
+        "maxConjBand": 1.0233,
+        "accepted2D": 235
+      },
+      "summary": "Swapping +sqrt(5) to -sqrt(5) maps physical x_par to perpendicular x_perp to 8.9e-16 accuracy, confining all 235 vertices within |x_perp| <= 1.0233."
+    },
+    {
+      "id": "R6-noisy-diffraction-recovery",
+      "phenomenonId": "P6",
+      "title": "Hidden-Lattice Recovery Under Noise & Dropout",
+      "regime": "inverse-diffraction-degraded",
+      "preset": "recovery",
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "name": "Hidden-Lattice Recovery Under Noise & Dropout",
+        "preset": "recovery",
+        "params": {
+          "stage": 5,
+          "theta4": 1,
+          "theta5": 1,
+          "includeExtraDims": true,
+          "usePenroseRhombi": true,
+          "windowMode": "spectrum",
+          "veiled": true,
+          "degradeMode": "noisy",
+          "quantStep": 0.22,
+          "noiseAmp": 0.14
+        }
+      },
+      "launchFlags": { "autoplay": false },
+      "url": "../../index.html?preset=recovery#st=5&t4=1&t5=1&wmode=spectrum&veil=1&deg=noisy&quant=0.22&noise=0.14",
+      "metrics": {
+        "observedPoints": 152,
+        "braggClarity": 0.5637,
+        "anglePeakCount": 15
+      },
+      "summary": "Even after tight windowing, grid quantization (Delta = 0.22), jitter (sigma = 0.14), and 30% dropout (152 points left), 2D diffraction retains 56.4% Bragg clarity."
+    }
+  ]
+}

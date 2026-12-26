@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-ordinary-cube-and-slab",
+  "title": "Episode 2 — The Ordinary 3D Cube & Cutting Slab",
+  "projectName": "penrose-demo",
+  "generatedAt": "2026-12-26T19:29:51.704Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 63.4,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 2: Ordinary 3D cubic lattice and cutting slab",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Stage one begins on completely familiar ground: a three-dimensional cubic lattice Z cubed sliced by a glowing two-dimensional slab."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Stage 1: 3D cubic lattice Z³ with glowing cutting slab, 2D projected slice, and perpendicular space.",
+          "imageRelPath": "screenshots/01-01-stage1-initial-cube.webp",
+          "alt": "Stage 1: 3D cubic lattice Z³ with glowing cutting slab, 2D projected slice, and perpendicular space.",
+          "config": {
+            "label": "Stage 1: 3D cubic lattice Z³ with glowing cutting slab, 2D projected slice, and perpendicular space.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Drag directly on the 3D canvas to orbit the camera. Points inside the slab glow gold and drop cleanly onto the 2D plane."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Orbited 3D camera highlighting the glowing cutting slab intersecting Z³.",
+          "imageRelPath": "screenshots/02-02-orbited-3d-view.webp",
+          "alt": "Orbited 3D camera highlighting the glowing cutting slab intersecting Z³.",
+          "config": {
+            "label": "Orbited 3D camera highlighting the glowing cutting slab intersecting Z³.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html",
+            "autoplayUrl": "../../../index.html?autoplay=1",
+            "paramsDiff": {},
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Tilting the lattice around X and Y rotates the cube in ordinary three-dimensional space, shifting which periodic plane intersects the slab."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Ordinary 3D tilt (Tilt X and Tilt Y) shifts the periodic plane intersecting the slab.",
+          "imageRelPath": "screenshots/03-03-tilted-cube.webp",
+          "alt": "Ordinary 3D tilt (Tilt X and Tilt Y) shifts the periodic plane intersecting the slab.",
+          "config": {
+            "label": "Ordinary 3D tilt (Tilt X and Tilt Y) shifts the periodic plane intersecting the slab.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#rx=0.53&ry=0.45",
+            "autoplayUrl": "../../../index.html?autoplay=1#rx=0.53&ry=0.45",
+            "paramsDiff": {
+              "rotX": 0.53,
+              "rotY": 0.45
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "rotX": 0.53,
+                "rotY": 0.45
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Thickening the cutting slab pulls more layers of Z cubed into the selection, while narrowing it isolates a single crisp slice."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Narrowing the slab thickness τ isolates a crisp periodic layer of lattice vertices.",
+          "imageRelPath": "screenshots/04-04-narrow-slab.webp",
+          "alt": "Narrowing the slab thickness τ isolates a crisp periodic layer of lattice vertices.",
+          "config": {
+            "label": "Narrowing the slab thickness τ isolates a crisp periodic layer of lattice vertices.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#rx=0.53&ry=0.45&slab=0.35",
+            "autoplayUrl": "../../../index.html?autoplay=1#rx=0.53&ry=0.45&slab=0.35",
+            "paramsDiff": {
+              "rotX": 0.53,
+              "rotY": 0.45,
+              "slabHalfThickness": 0.35
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "rotX": 0.53,
+                "rotY": 0.45,
+                "slabHalfThickness": 0.35
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Visual layer toggles let us hide or reveal the glowing slab and projected 2D tiles so we can inspect the raw lattice geometry."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Visual layers restored with cutting slab and projected 2D tiles active.",
+          "imageRelPath": "screenshots/05-05-layers-restored.webp",
+          "alt": "Visual layers restored with cutting slab and projected 2D tiles active.",
+          "config": {
+            "label": "Visual layers restored with cutting slab and projected 2D tiles active.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#rx=0.53&ry=0.45&slab=0.35",
+            "autoplayUrl": "../../../index.html?autoplay=1#rx=0.53&ry=0.45&slab=0.35",
+            "paramsDiff": {
+              "rotX": 0.53,
+              "rotY": 0.45,
+              "slabHalfThickness": 0.35
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "rotX": 0.53,
+                "rotY": 0.45,
+                "slabHalfThickness": 0.35
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "No matter how we rotate a 3D cube, every slice stays periodic. Next, we unlock the fourth and fifth dimensions."
+        }
+      ],
+      "durationMs": 7427
+    }
+  ]
+}

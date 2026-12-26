@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-algebraic-sqrt5-mirror",
+  "title": "Episode 4 — The ℚ(√5) Algebraic Mirror",
+  "projectName": "penrose-demo",
+  "generatedAt": "2026-12-26T19:30:05.697Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "preserved",
+    "durationSec": 63.72,
+    "cueCount": 0
+  },
+  "sections": [
+    {
+      "title": "Episode 4: Q(sqrt(5)) Galois conjugate algebraic mirror",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Stage four reveals the algebraic mirror behind the geometry: every Penrose vertex lives in the number field Q adjoin square root of five."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Stage 4: Linked 3D shadow, 2D Penrose plane, Galois-conjugate scatter plot, and Q(√5) inspector.",
+          "imageRelPath": "screenshots/01-01-stage4-algebraic-mirror.webp",
+          "alt": "Stage 4: Linked 3D shadow, 2D Penrose plane, Galois-conjugate scatter plot, and Q(√5) inspector.",
+          "config": {
+            "label": "Stage 4: Linked 3D shadow, 2D Penrose plane, Galois-conjugate scatter plot, and Q(√5) inspector.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=4&t4=1&t5=1&slab=0.65&win=1.15&extra=1&p3=1&sghost=0&wmode=galois",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=4&t4=1&t5=1&slab=0.65&win=1.15&extra=1&p3=1&sghost=0&wmode=galois",
+            "paramsDiff": {
+              "stage": 4,
+              "theta4": 1,
+              "theta5": 1,
+              "slabHalfThickness": 0.65,
+              "windowRadius": 1.15,
+              "includeExtraDims": true,
+              "usePenroseRhombi": true,
+              "showGhostAxes": false,
+              "windowMode": "galois"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 4,
+                "theta4": 1,
+                "theta5": 1,
+                "slabHalfThickness": 0.65,
+                "windowRadius": 1.15,
+                "includeExtraDims": true,
+                "usePenroseRhombi": true,
+                "showGhostAxes": false,
+                "windowMode": "galois"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Each vertex has an integer Z five index, a physical coordinate a plus b root five, and a Galois conjugate a minus b root five in perpendicular space."
+        },
+        {
+          "kind": "narration",
+          "text": "Click rows in the algebraic table to highlight vertices simultaneously in the 3D shadow, the 2D Penrose plane, and the Galois conjugate plot."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Selecting a vertex in the Q(√5) table highlights its linked position across all three viewports.",
+          "imageRelPath": "screenshots/02-02-table-vertex-selected.webp",
+          "alt": "Selecting a vertex in the Q(√5) table highlights its linked position across all three viewports.",
+          "config": {
+            "label": "Selecting a vertex in the Q(√5) table highlights its linked position across all three viewports.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=4&t4=1&t5=1&slab=0.65&win=1.15&extra=1&p3=1&sghost=0&wmode=galois",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=4&t4=1&t5=1&slab=0.65&win=1.15&extra=1&p3=1&sghost=0&wmode=galois",
+            "paramsDiff": {
+              "stage": 4,
+              "theta4": 1,
+              "theta5": 1,
+              "slabHalfThickness": 0.65,
+              "windowRadius": 1.15,
+              "includeExtraDims": true,
+              "usePenroseRhombi": true,
+              "showGhostAxes": false,
+              "windowMode": "galois"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 4,
+                "theta4": 1,
+                "theta5": 1,
+                "slabHalfThickness": 0.65,
+                "windowRadius": 1.15,
+                "includeExtraDims": true,
+                "usePenroseRhombi": true,
+                "showGhostAxes": false,
+                "windowMode": "galois"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "You can also click directly on vertices in the 2D Penrose plane. Notice how nearby physical points jump across the conjugate plot, while the field norm stays exact."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Picking a vertex directly on the 2D Penrose canvas updates its exact a ± b√5 coordinates and field norm.",
+          "imageRelPath": "screenshots/03-03-canvas-vertex-picked.webp",
+          "alt": "Picking a vertex directly on the 2D Penrose canvas updates its exact a ± b√5 coordinates and field norm.",
+          "config": {
+            "label": "Picking a vertex directly on the 2D Penrose canvas updates its exact a ± b√5 coordinates and field norm.",
+            "experimentSlug": "penrose-demo",
+            "url": "../../../index.html#st=4&t4=1&t5=1&slab=0.65&win=1.15&extra=1&p3=1&sghost=0&wmode=galois",
+            "autoplayUrl": "../../../index.html?autoplay=1#st=4&t4=1&t5=1&slab=0.65&win=1.15&extra=1&p3=1&sghost=0&wmode=galois",
+            "paramsDiff": {
+              "stage": 4,
+              "theta4": 1,
+              "theta5": 1,
+              "slabHalfThickness": 0.65,
+              "windowRadius": 1.15,
+              "includeExtraDims": true,
+              "usePenroseRhombi": true,
+              "showGhostAxes": false,
+              "windowMode": "galois"
+            },
+            "envelope": {
+              "$schema": "cognotik-math-config/v1",
+              "experiment": "penrose-demo",
+              "v": 1,
+              "params": {
+                "stage": 4,
+                "theta4": 1,
+                "theta5": 1,
+                "slabHalfThickness": 0.65,
+                "windowRadius": 1.15,
+                "includeExtraDims": true,
+                "usePenroseRhombi": true,
+                "showGhostAxes": false,
+                "windowMode": "galois"
+              }
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "Higher-dimensional geometry and irrational algebraic conjugation are two views of the exact same mathematical structure."
+        }
+      ],
+      "durationMs": 4697
+    }
+  ]
+}
