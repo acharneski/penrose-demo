@@ -1,0 +1,340 @@
+{
+  "$schema": "cognotik-math-configs-manifest/v1",
+  "experiment": "penrose-demo",
+  "dir": "penrose-demo",
+  "title": "Penrose via Dimensional Projection",
+  "generatedAt": "2026-12-27T00:47:04.626Z",
+  "configs": [
+    {
+      "id": "golden-1d-fibonacci",
+      "title": "1D Golden-Slope Fibonacci Cut-and-Project",
+      "description": "Slicing Z^2 with a strip of golden slope m = 1/phi = 0.6180 produces 24 projected points with an aperiodic L/S interval ratio of 1.6181.",
+      "tags": [
+        "aperiodic-1d-sturmian",
+        "P1"
+      ],
+      "preset": "ladder",
+      "params": {
+        "stage": 0,
+        "slope1D": 0.618,
+        "strip1D": 0.69
+      },
+      "paramsDiff": {
+        "stage": 0
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "preset": "ladder",
+        "params": {}
+      },
+      "urlSuffix": "?preset=ladder",
+      "autoplaySuffix": "?preset=ladder&autoplay=1",
+      "render": "configs/renders/golden-1d-fibonacci.webp",
+      "hash": "452c2fe6c4f3",
+      "metrics": {
+        "acceptedCount": 24,
+        "lengthRatio": 1.6181,
+        "telemetry": "1D ← 2D 0 · Line & Grid",
+        "canvas": "1258x732",
+        "renderMs": 1460,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:46:49.813Z"
+    },
+    {
+      "id": "ordinary-cube-ghosts",
+      "title": "Ordinary 3D Cube with Hidden Ghost Axes",
+      "description": "At (theta4, theta5) = (0, 0), axes e4 and e5 have zero 3D shadow length and the 2D slab slice is a periodic square grid with 2 orthogonal angular peaks.",
+      "tags": [
+        "periodic-3d-cubic",
+        "P2"
+      ],
+      "preset": "cube",
+      "params": {
+        "stage": 1,
+        "theta4": 0,
+        "theta5": 0,
+        "slabHalfThickness": 0.55,
+        "includeExtraDims": false,
+        "usePenroseRhombi": false
+      },
+      "paramsDiff": {
+        "stage": 1,
+        "theta4": 0,
+        "theta5": 0,
+        "slabHalfThickness": 0.55,
+        "includeExtraDims": false,
+        "usePenroseRhombi": false
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "preset": "cube",
+        "params": {}
+      },
+      "urlSuffix": "?preset=cube",
+      "autoplaySuffix": "?preset=cube&autoplay=1",
+      "render": "configs/renders/ordinary-cube-ghosts.webp",
+      "hash": "c237a64ef0aa",
+      "metrics": {
+        "ghostE4Len3D": 0,
+        "ghostE5Len3D": 0,
+        "accepted2D": 33,
+        "anglePeakCount": 2,
+        "telemetry": "2D ← 3D 1 · Ordinary Cube",
+        "canvas": "300x150",
+        "renderMs": 1536,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:46:51.385Z"
+    },
+    {
+      "id": "so5-partial-inclination",
+      "title": "SO(5) Partial Inclination (Ghost Axes Emerge)",
+      "description": "Rotating through SO(5) to (0.65, 0.25) preserves M^T M = I_5 to 4.4e-16 while pulling e4 and e5 into 3D (lengths 0.400 and 0.386) and lifting the slice to 115 vertices.",
+      "tags": [
+        "intermediate-5d-projection",
+        "P3"
+      ],
+      "preset": "rotations",
+      "params": {
+        "stage": 2,
+        "theta4": 0.65,
+        "theta5": 0.25,
+        "slabHalfThickness": 0.55,
+        "windowRadius": 1.05,
+        "includeExtraDims": true,
+        "usePenroseRhombi": false
+      },
+      "paramsDiff": {
+        "stage": 2,
+        "theta4": 1,
+        "theta5": 1,
+        "includeExtraDims": true,
+        "showRhombi": false
+      },
+      "launch": {
+        "autoplay": true,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "preset": "rotations",
+        "params": {
+          "theta4": 1,
+          "theta5": 1,
+          "slabHalfThickness": 0.55,
+          "windowRadius": 1.05
+        }
+      },
+      "urlSuffix": "?preset=rotations#t4=1&t5=1&slab=0.55&win=1.05",
+      "autoplaySuffix": "?preset=rotations&autoplay=1#t4=1&t5=1&slab=0.55&win=1.05",
+      "render": "configs/renders/so5-partial-inclination.webp",
+      "hash": "861652b80cdf",
+      "metrics": {
+        "orthoErr": 4.441e-16,
+        "ghostE4Len3D": 0.3995,
+        "ghostE5Len3D": 0.3856,
+        "accepted2D": 115,
+        "telemetry": "3D ← 4D, 5D 2 · Impossible Rotations",
+        "canvas": "300x150",
+        "renderMs": 8407,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:46:59.832Z"
+    },
+    {
+      "id": "exact-p3-penrose",
+      "title": "Exact P3 Penrose Rhomb Tiling (5-Fold Symmetry)",
+      "description": "At (1, 1), all five Z^5 basis vectors project symmetrically (len3D = sqrt(3/5) = 0.7746), yielding 123 thick and 80 thin rhombi (ratio 1.538) with 100% Bragg clarity.",
+      "tags": [
+        "quasicrystal-5fold-p3",
+        "P4"
+      ],
+      "preset": "penrose",
+      "params": {
+        "stage": 3,
+        "theta4": 1,
+        "theta5": 1,
+        "includeExtraDims": true,
+        "usePenroseRhombi": true
+      },
+      "paramsDiff": {
+        "stage": 3,
+        "theta4": 1,
+        "theta5": 1,
+        "slabHalfThickness": 0.65,
+        "windowRadius": 1.15,
+        "includeExtraDims": true,
+        "usePenroseRhombi": true
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "preset": "penrose",
+        "params": {}
+      },
+      "urlSuffix": "?preset=penrose",
+      "autoplaySuffix": "?preset=penrose&autoplay=1",
+      "render": "configs/renders/exact-p3-penrose.webp",
+      "hash": "eb563300f3d5",
+      "metrics": {
+        "ghostE4Len3D": 0.7746,
+        "ghostE5Len3D": 0.7746,
+        "accepted2D": 235,
+        "thickRhombi": 123,
+        "thinRhombi": 80,
+        "thickThinRatio": 1.5375,
+        "braggClarity": 1,
+        "anglePeakCount": 10,
+        "telemetry": "2D ← 5D 3 · Penrose Emerges",
+        "canvas": "300x150",
+        "renderMs": 1581,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:47:01.451Z"
+    },
+    {
+      "id": "galois-sqrt5-mirror",
+      "title": "Algebraic Q(sqrt(5)) Galois Mirror",
+      "description": "Swapping +sqrt(5) to -sqrt(5) maps physical x_par to perpendicular x_perp to 8.9e-16 accuracy, confining all 235 vertices within |x_perp| <= 1.0233.",
+      "tags": [
+        "galois-conjugate-window",
+        "P5"
+      ],
+      "preset": "galois",
+      "params": {
+        "stage": 4,
+        "theta4": 1,
+        "theta5": 1,
+        "includeExtraDims": true,
+        "usePenroseRhombi": true,
+        "windowMode": "galois"
+      },
+      "paramsDiff": {
+        "stage": 4,
+        "theta4": 1,
+        "theta5": 1,
+        "slabHalfThickness": 0.65,
+        "windowRadius": 1.15,
+        "includeExtraDims": true,
+        "usePenroseRhombi": true,
+        "showGhostAxes": false,
+        "windowMode": "galois"
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "preset": "galois",
+        "params": {}
+      },
+      "urlSuffix": "?preset=galois",
+      "autoplaySuffix": "?preset=galois&autoplay=1",
+      "render": "configs/renders/galois-sqrt5-mirror.webp",
+      "hash": "a641e94709ee",
+      "metrics": {
+        "maxGaloisResidual": 8.882e-16,
+        "maxConjBand": 1.0233,
+        "accepted2D": 235,
+        "telemetry": "ℚ(√5) 4 · The √5 Mirror",
+        "canvas": "300x150",
+        "renderMs": 1581,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:47:03.068Z"
+    },
+    {
+      "id": "noisy-diffraction-recovery",
+      "title": "Hidden-Lattice Recovery Under Noise & Dropout",
+      "description": "Even after tight windowing, grid quantization (Delta = 0.22), jitter (sigma = 0.14), and 30% dropout (152 points left), 2D diffraction retains 56.4% Bragg clarity.",
+      "tags": [
+        "inverse-diffraction-degraded",
+        "P6"
+      ],
+      "preset": "recovery",
+      "params": {
+        "stage": 5,
+        "theta4": 1,
+        "theta5": 1,
+        "includeExtraDims": true,
+        "usePenroseRhombi": true,
+        "windowMode": "spectrum",
+        "veiled": true,
+        "degradeMode": "noisy",
+        "quantStep": 0.22,
+        "noiseAmp": 0.14
+      },
+      "paramsDiff": {
+        "stage": 5,
+        "theta4": 1,
+        "theta5": 1,
+        "slabHalfThickness": 0.65,
+        "windowRadius": 1.1,
+        "includeExtraDims": true,
+        "usePenroseRhombi": true,
+        "showRhombi": false,
+        "showLandmarks": false,
+        "windowMode": "spectrum",
+        "veiled": true,
+        "degradeMode": "noisy"
+      },
+      "launch": {
+        "autoplay": false,
+        "hud": "min",
+        "settleMs": 1200
+      },
+      "envelope": {
+        "$schema": "cognotik-math-config/v1",
+        "experiment": "penrose-demo",
+        "v": 1,
+        "preset": "recovery",
+        "params": {
+          "usePenroseRhombi": true,
+          "degradeMode": "noisy"
+        }
+      },
+      "urlSuffix": "?preset=recovery#p3=1&deg=noisy",
+      "autoplaySuffix": "?preset=recovery&autoplay=1#p3=1&deg=noisy",
+      "render": "configs/renders/noisy-diffraction-recovery.webp",
+      "hash": "59df574220c0",
+      "metrics": {
+        "observedPoints": 152,
+        "braggClarity": 0.5637,
+        "anglePeakCount": 15,
+        "telemetry": "Inverse 5 · Hide Orientation",
+        "canvas": "300x150",
+        "renderMs": 1514,
+        "consoleErrors": 0
+      },
+      "renderedAt": "2026-12-27T00:47:04.621Z"
+    }
+  ]
+}
